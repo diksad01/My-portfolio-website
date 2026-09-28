@@ -28,10 +28,14 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
   background-color: var(--bg);
   background-image: 
     radial-gradient(circle at 50% -10%, rgba(0, 163, 255, 0.16) 0%, transparent 45rem),
@@ -40,7 +44,6 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   position: relative;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -67,9 +70,17 @@ a {
   text-decoration: none;
 }
 
-/* Cursors restored */
+/* Cursors: default pointer everywhere, overridden only when desktop custom cursor is active */
 button, a, summary {
   cursor: pointer;
+}
+
+/* Desktop Custom Cursor Active Rule */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
 }
 
 /* Typography Helpers */
@@ -100,17 +111,19 @@ button, a, summary {
   z-index: 50;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(5, 7, 13, 0.82);
+  background: rgba(5, 7, 13, 0.88);
   border-bottom: 1px solid var(--line);
+  width: 100%;
 }
 
 .header-container {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 18px 5vw;
+  padding: 16px 5vw;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .brand-mark {
@@ -120,6 +133,7 @@ button, a, summary {
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .brand-dot {
@@ -128,12 +142,13 @@ button, a, summary {
   border-radius: 50%;
   background: linear-gradient(135deg, #00f2fe, #007cf0);
   box-shadow: 0 0 10px #00f2fe;
+  shrink: 0;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
   font-size: 13px;
   color: var(--muted);
   font-weight: 500;
@@ -154,23 +169,27 @@ button, a, summary {
   padding: 0 5vw;
   position: relative;
   z-index: 10;
+  width: 100%;
 }
 
 /* Hero Section */
 .hero-wrapper {
-  padding-top: 50px;
-  padding-bottom: 80px;
+  padding-top: 40px;
+  padding-bottom: 70px;
 }
 
 .hero-portrait-container {
   position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
 }
 
 .hero-portrait-glow {
   position: absolute;
-  inset: -15px;
+  inset: -12px;
   background: radial-gradient(circle, rgba(0, 242, 254, 0.28) 0%, rgba(0, 124, 240, 0.12) 45%, transparent 70%);
-  filter: blur(28px);
+  filter: blur(24px);
   z-index: 0;
   border-radius: 28px;
 }
@@ -178,7 +197,7 @@ button, a, summary {
 .portrait-card {
   position: relative;
   z-index: 1;
-  border-radius: 24px;
+  border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(0, 242, 254, 0.3);
   background: #080d19;
@@ -205,8 +224,8 @@ button, a, summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 24px;
+  gap: 8px;
+  padding: 12px 22px;
   border-radius: 12px;
   font-weight: 600;
   font-size: 14px;
@@ -215,6 +234,7 @@ button, a, summary {
   box-shadow: 0 4px 24px -2px rgba(0, 242, 254, 0.45);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   border: none;
+  text-align: center;
 }
 
 .btn-primary:hover {
@@ -227,8 +247,8 @@ button, a, summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 22px;
+  gap: 8px;
+  padding: 12px 20px;
   border-radius: 12px;
   font-weight: 500;
   font-size: 14px;
@@ -237,6 +257,7 @@ button, a, summary {
   border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
   transition: all 0.25s ease;
+  text-align: center;
 }
 
 .btn-secondary:hover {
@@ -248,43 +269,57 @@ button, a, summary {
 
 /* Glass Card */
 .glass-card {
-  background: rgba(13, 20, 36, 0.6);
+  background: rgba(13, 20, 36, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 20px;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .glass-card:hover {
   border-color: rgba(0, 242, 254, 0.35);
-  background: rgba(16, 26, 48, 0.75);
+  background: rgba(16, 26, 48, 0.8);
   box-shadow: 0 16px 40px -10px rgba(0, 163, 255, 0.15);
 }
 
-/* Badges */
-.badge-cyan {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 9999px;
-  border: 1px solid rgba(0, 242, 254, 0.3);
-  background: rgba(0, 242, 254, 0.08);
-  padding: 4px 12px;
-  font-size: 11px;
-  font-family: var(--mono);
-  color: #38bdf8;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+/* Responsive Media Queries for Small Mobile & Foldables */
+@media (max-width: 640px) {
+  .header-container {
+    padding: 14px 4vw;
+  }
+  .section-shell {
+    padding: 0 4vw;
+  }
+  .hero-wrapper {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+  .portrait-card {
+    border-radius: 18px;
+  }
+  .glass-card {
+    border-radius: 16px;
+  }
 }
 
-/* Pulse Beacon */
-@keyframes beacon {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.15); opacity: 0.3; }
-  100% { transform: scale(0.95); opacity: 0.8; }
-}
-
-.beacon-ring {
-  animation: beacon 2.5s infinite ease-in-out;
+/* Ultra-narrow foldables (e.g. Galaxy Z Fold outer screen 280px-340px) */
+@media (max-width: 360px) {
+  .header-container {
+    padding: 12px 3vw;
+  }
+  .section-shell {
+    padding: 0 3vw;
+  }
+  .btn-primary, .btn-secondary {
+    padding: 10px 14px;
+    font-size: 13px;
+    width: 100%;
+    justify-content: center;
+  }
+  .brand-mark {
+    font-size: 13px;
+  }
 }

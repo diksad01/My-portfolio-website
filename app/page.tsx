@@ -22,7 +22,11 @@ import {
 function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+      />
     </svg>
   )
 }
@@ -45,6 +49,8 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
 
 import { AbujaStatus } from '@/components/AbujaStatus'
 import { SecurityConsole } from '@/components/SecurityConsole'
+import { CustomCursor } from '@/components/CustomCursor'
+import { MobileNav } from '@/components/MobileNav'
 
 interface Project {
   number: string
@@ -125,7 +131,7 @@ export default function Page() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Saddiq Musa Adam',
-    alternateName: 'Diksad',
+    alternateName: 'diksad01',
     url: 'https://saddiqmusa.tech',
     jobTitle: 'Cybersecurity Practitioner and Full-Stack Software Engineer',
     worksFor: {
@@ -173,17 +179,24 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
 
-      <main id="top" className="min-h-screen">
+      {/* Desktop Custom Magnetic Cursor */}
+      <CustomCursor />
+
+      <main id="top" className="min-h-screen w-full overflow-x-hidden">
         {/* Navigation Bar */}
         <header className="site-header">
           <div className="header-container">
             <a href="#top" className="brand-mark group" aria-label="Saddiq Musa Adam Home">
               <span className="brand-dot group-hover:scale-125 transition-transform" />
               <span className="tracking-tight text-white font-semibold">
-                SADDIQ<span className="text-cyan-400 font-mono text-xs ml-1.5 px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/20">SMA</span>
+                SADDIQ
+                <span className="text-cyan-400 font-mono text-[11px] ml-1.5 px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/20">
+                  SMA
+                </span>
               </span>
             </a>
 
+            {/* Desktop Navigation Links */}
             <nav className="hidden md:flex nav-links" aria-label="Primary Navigation">
               <a href="#work">Selected Work</a>
               <a href="#mindset">Firewall &amp; Research</a>
@@ -192,22 +205,27 @@ export default function Page() {
               <a href="#contact">Contact</a>
             </nav>
 
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 text-xs font-mono rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1.5 text-cyan-300 hover:bg-cyan-900/40 hover:border-cyan-400 transition-all shadow-[0_0_15px_-3px_rgba(0,242,254,0.2)]"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              Let&apos;s Connect
-            </a>
+            <div className="flex items-center gap-3">
+              <a
+                href="#contact"
+                className="hidden sm:inline-flex items-center gap-2 text-xs font-mono rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1.5 text-cyan-300 hover:bg-cyan-900/40 hover:border-cyan-400 transition-all shadow-[0_0_15px_-3px_rgba(0,242,254,0.2)]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                Let&apos;s Connect
+              </a>
+
+              {/* Mobile Drawer Menu for Phones, Foldables & Tablets */}
+              <MobileNav />
+            </div>
           </div>
         </header>
 
         {/* Hero Section */}
         <section className="section-shell hero-wrapper">
           {/* Top Status Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-10 border-b border-white/5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-6 sm:pb-10 border-b border-white/5">
             <AbujaStatus />
-            <div className="flex items-center gap-4 text-xs font-mono text-zinc-400">
+            <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
               <span className="text-cyan-400/80">saddiqmusa.tech</span>
               <span className="hidden md:inline text-zinc-600">•</span>
               <span className="hidden md:inline">Director at Aquamy Integrated Solutions</span>
@@ -215,38 +233,38 @@ export default function Page() {
           </div>
 
           {/* Main Hero Content Grid */}
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center pt-12 pb-16">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center pt-8 sm:pt-12 pb-12 sm:pb-16">
             {/* Copy Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-xs font-mono tracking-wider uppercase">
-                <Shield className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Cybersecurity Practitioner × Computer Scientist</span>
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+              <div className="inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-[11px] sm:text-xs font-mono tracking-wider uppercase">
+                <Shield className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <span className="truncate">Cybersecurity Practitioner × Computer Scientist</span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.08] break-words">
                 Engineering software{' '}
                 <span className="font-serif italic font-normal text-cyan-gradient">resilient enough</span>{' '}
                 for the real world.
               </h1>
 
-              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl font-normal">
+              <p className="text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed font-normal">
                 I am a computer scientist and cybersecurity practitioner who builds software people can trust — from enterprise web platforms and physical estate gate security to AI middleware engineered to intercept adversarial prompt-injection attacks. Based in Abuja, directing Aquamy.
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
                 <a href="#work" className="btn-primary">
-                  Explore Selected Work
+                  <span>Explore Selected Work</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <a href="#mindset" className="btn-secondary">
                   <Terminal className="w-4 h-4 text-cyan-400" />
-                  Test Thesis Prompt Firewall
+                  <span>Test Thesis Prompt Firewall</span>
                 </a>
               </div>
 
               {/* Social / Direct Channels */}
-              <div className="flex items-center gap-5 pt-4 text-zinc-400 text-xs font-mono">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-3 text-zinc-400 text-xs font-mono">
                 <a
                   href="https://github.com/diksad01"
                   target="_blank"
@@ -256,7 +274,7 @@ export default function Page() {
                   <GithubIcon className="w-4 h-4" />
                   <span>github/diksad01</span>
                 </a>
-                <span className="text-zinc-700">/</span>
+                <span className="text-zinc-700 hidden sm:inline">/</span>
                 <a
                   href="https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a"
                   target="_blank"
@@ -266,7 +284,7 @@ export default function Page() {
                   <LinkedinIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
                 </a>
-                <span className="text-zinc-700">/</span>
+                <span className="text-zinc-700 hidden sm:inline">/</span>
                 <a
                   href="https://wa.me/2348068258313"
                   target="_blank"
@@ -280,8 +298,8 @@ export default function Page() {
             </div>
 
             {/* Portrait Column */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="w-full max-w-md hero-portrait-container">
+            <div className="lg:col-span-5 flex justify-center w-full">
+              <div className="w-full max-w-[280px] xs:max-w-xs sm:max-w-sm lg:max-w-md hero-portrait-container">
                 <div className="hero-portrait-glow" />
                 <div className="portrait-card">
                   <img
@@ -289,13 +307,15 @@ export default function Page() {
                     alt="Saddiq Musa Adam - Cybersecurity Practitioner and Computer Scientist in Abuja"
                     className="w-full object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#05070d] via-[#05070d]/80 to-transparent p-5 pt-12">
-                    <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
-                      <div>
-                        <div className="font-semibold text-white text-sm">Saddiq Musa Adam</div>
-                        <div className="text-cyan-400 text-[11px]">Director · Aquamy Integrated Solutions</div>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#05070d] via-[#05070d]/85 to-transparent p-4 sm:p-5 pt-10 sm:pt-12">
+                    <div className="flex items-center justify-between text-xs font-mono text-zinc-300 gap-2">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-white text-sm truncate">Saddiq Musa Adam</div>
+                        <div className="text-cyan-400 text-[10px] sm:text-[11px] truncate">
+                          Director · Aquamy Integrated Solutions
+                        </div>
                       </div>
-                      <div className="text-right">
+                      <div className="shrink-0 text-right">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-[10px]">
                           Abuja, NG
                         </span>
@@ -308,34 +328,38 @@ export default function Page() {
           </div>
 
           {/* Proof Grid Highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-white/5">
-            <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-white font-medium">02</div>
-              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Dual Academic Stacks</p>
+          <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-8 sm:pt-10 border-t border-white/5">
+            <div className="glass-card p-4 sm:p-5">
+              <div className="text-2xl sm:text-3xl font-serif text-white font-medium">02</div>
+              <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Dual Academic Stacks</p>
               <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                 Degrees in Computer Science &amp; Cybersecurity (B.Sc. Hons) at Miva Open University.
               </p>
             </div>
 
-            <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-cyan-300 font-medium">91.7%</div>
-              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Firewall Detection</p>
+            <div className="glass-card p-4 sm:p-5">
+              <div className="text-2xl sm:text-3xl font-serif text-cyan-300 font-medium">91.7%</div>
+              <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Firewall Detection</p>
               <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                 Thesis defense: Calibrated prompt firewall with 0.0% false positives.
               </p>
             </div>
 
-            <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-white font-medium">05<span className="text-cyan-400 text-lg font-mono"> / 43</span></div>
-              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">The Build 2026</p>
+            <div className="glass-card p-4 sm:p-5">
+              <div className="text-2xl sm:text-3xl font-serif text-white font-medium">
+                05<span className="text-cyan-400 text-base sm:text-lg font-mono"> / 43</span>
+              </div>
+              <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">The Build 2026</p>
               <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                 Led Crew Meridian to 5th place across 43 African engineering teams.
               </p>
             </div>
 
-            <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-cyan-300 font-medium">04<span className="text-cyan-400 text-lg font-mono">+</span></div>
-              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Certifications</p>
+            <div className="glass-card p-4 sm:p-5">
+              <div className="text-2xl sm:text-3xl font-serif text-cyan-300 font-medium">
+                04<span className="text-cyan-400 text-base sm:text-lg font-mono">+</span>
+              </div>
+              <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Certifications</p>
               <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
                 Cisco, APIsec University &amp; Qualys PCI accredited credentials.
               </p>
@@ -344,58 +368,58 @@ export default function Page() {
         </section>
 
         {/* Section 02: Flagship Work */}
-        <section id="work" className="section-shell py-24 border-t border-white/5">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <section id="work" className="section-shell py-16 sm:py-24 border-t border-white/5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-12 sm:mb-16">
             <div>
-              <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+              <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2 sm:mb-3">
                 <span>02 // SELECTED WORK &amp; CLIENT BUILDS</span>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
                 Built to hold up under pressure.
               </h2>
             </div>
-            <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed">
               Real software operating against real-world friction: physical estate access, escrow payments, high-traffic advocacy platforms, and executive portals.
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             {projects.map((project) => (
               <article
                 key={project.name}
-                className="glass-card p-6 sm:p-10 border border-white/5 hover:border-cyan-500/30 transition-all duration-300"
+                className="glass-card p-5 sm:p-8 lg:p-10 border border-white/5 hover:border-cyan-500/30 transition-all duration-300"
               >
-                <div className="grid lg:grid-cols-12 gap-8 items-start">
+                <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                   <div className="lg:col-span-4">
-                    <div className="font-mono text-cyan-400 text-sm font-semibold tracking-wider mb-2">
+                    <div className="font-mono text-cyan-400 text-xs sm:text-sm font-semibold tracking-wider mb-1.5 sm:mb-2">
                       {project.number} // PLATFORM
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight break-words">
                       {project.name}
                     </h3>
-                    <div className="text-xs text-zinc-400 font-mono mt-1 mb-3">{project.role}</div>
-                    <div className="text-xs text-cyan-300/90 font-medium bg-cyan-950/40 border border-cyan-500/20 px-3 py-1.5 rounded-lg inline-block">
+                    <div className="text-xs text-zinc-400 font-mono mt-1 mb-2.5 sm:mb-3">{project.role}</div>
+                    <div className="text-xs text-cyan-300/90 font-medium bg-cyan-950/40 border border-cyan-500/20 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg inline-block break-words max-w-full">
                       {project.tagline}
                     </div>
                   </div>
 
-                  <div className="lg:col-span-8 space-y-5">
-                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                  <div className="lg:col-span-8 space-y-4 sm:space-y-5">
+                    <p className="text-zinc-300 text-xs sm:text-sm lg:text-base leading-relaxed">
                       {project.description}
                     </p>
 
                     {project.impact && (
-                      <div className="flex items-start gap-2.5 text-xs sm:text-sm text-cyan-200/90 bg-cyan-950/20 border-l-2 border-cyan-400 p-3 rounded-r-lg">
+                      <div className="flex items-start gap-2.5 text-xs sm:text-sm text-cyan-200/90 bg-cyan-950/20 border-l-2 border-cyan-400 p-2.5 sm:p-3 rounded-r-lg">
                         <Sparkles className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                         <span><strong>Outcome:</strong> {project.impact}</span>
                       </div>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-2 pt-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-1 sm:pt-2">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[11px] text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md"
+                          className="font-mono text-[10px] sm:text-[11px] text-zinc-300 bg-white/5 border border-white/10 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md"
                         >
                           {tech}
                         </span>
@@ -403,14 +427,18 @@ export default function Page() {
                     </div>
 
                     {project.links.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-3 pt-3">
+                      <div className="flex flex-wrap items-center gap-3 pt-2 sm:pt-3">
                         {project.links.map((link) => (
                           <a
                             key={link.label}
                             href={link.href}
                             target="_blank"
                             rel="noreferrer"
-                            className={link.primary ? 'btn-primary text-xs py-2 px-4' : 'btn-secondary text-xs py-2 px-4'}
+                            className={
+                              link.primary
+                                ? 'btn-primary w-full sm:w-auto text-xs py-2 px-4'
+                                : 'btn-secondary w-full sm:w-auto text-xs py-2 px-4'
+                            }
                           >
                             <span>{link.label}</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -425,27 +453,27 @@ export default function Page() {
           </div>
 
           {/* Innovation Lab & Rapid Builds */}
-          <div className="mt-12 glass-card p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div className="mt-8 sm:mt-12 glass-card p-5 sm:p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
               <div>
                 <span className="font-mono text-cyan-400 text-xs uppercase tracking-wider">The Innovation Lab</span>
-                <h4 className="text-xl font-bold text-white mt-1">Smaller Builds &amp; Explorations</h4>
+                <h4 className="text-lg sm:text-xl font-bold text-white mt-1">Smaller Builds &amp; Explorations</h4>
               </div>
               <p className="text-xs text-zinc-400 max-w-sm">
                 Internal utilities, encrypted tools, and experimental prototypes engineered at Aquamy and in personal research.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
               {smallerBuilds.map((build) => (
                 <div
                   key={build.name}
-                  className="rounded-xl border border-white/5 bg-white/[0.02] p-3 hover:border-cyan-400/40 hover:bg-cyan-950/20 transition-all text-center group"
+                  className="rounded-xl border border-white/5 bg-white/[0.02] p-2.5 sm:p-3 hover:border-cyan-400/40 hover:bg-cyan-950/20 transition-all text-center group"
                 >
-                  <div className="font-semibold text-sm text-zinc-200 group-hover:text-cyan-300 transition-colors">
+                  <div className="font-semibold text-xs sm:text-sm text-zinc-200 group-hover:text-cyan-300 transition-colors">
                     {build.name}
                   </div>
-                  <div className="text-[10px] font-mono text-zinc-500 mt-1">{build.tag}</div>
+                  <div className="text-[10px] font-mono text-zinc-500 mt-0.5 sm:mt-1">{build.tag}</div>
                 </div>
               ))}
             </div>
@@ -453,51 +481,51 @@ export default function Page() {
         </section>
 
         {/* Section 03: Philosophy & Thesis Implementation */}
-        <section id="mindset" className="section-shell py-24 border-t border-white/5">
-          <div className="mb-12">
-            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+        <section id="mindset" className="section-shell py-16 sm:py-24 border-t border-white/5">
+          <div className="mb-10 sm:mb-12">
+            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2 sm:mb-3">
               <span>03 // DEFENSE ARCHITECTURE &amp; RESEARCH</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
               Prompt Injection Firewall: The Thesis
             </h2>
-            <p className="text-sm text-zinc-400 max-w-2xl mt-3 leading-relaxed">
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl mt-2 sm:mt-3 leading-relaxed">
               Large Language Models cannot reliably distinguish between data and instructions embedded in natural language. Below is the interactive demonstration of my undergraduate thesis at Miva Open University, evaluating prompts against 24 calibrated detection rules.
             </p>
           </div>
 
           {/* Interactive Security Console */}
-          <div className="mb-16">
+          <div className="mb-12 sm:mb-16">
             <SecurityConsole />
           </div>
 
           {/* Three Pillars */}
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 space-y-3">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="glass-card p-5 sm:p-6 space-y-3">
               <div className="h-10 w-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">Defense in Depth</h3>
+              <h3 className="text-base sm:text-lg font-bold text-white">Defense in Depth</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 Security is never a single bolt-on check. By combining an ingress prompt inspection middleware (Layer 1) with an egress response filtering module (Layer 2), applications prevent catastrophic system prompt disclosure.
               </p>
             </div>
 
-            <div className="glass-card p-6 space-y-3">
+            <div className="glass-card p-5 sm:p-6 space-y-3">
               <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">Empirical Calibration</h3>
+              <h3 className="text-base sm:text-lg font-bold text-white">Empirical Calibration</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 Theoretical rules must survive empirical sweep testing. Sweeping thresholds across 144 test prompts raised detection from 2.8% to 91.7% while keeping false positives at 0.0% with zero external API latency.
               </p>
             </div>
 
-            <div className="glass-card p-6 space-y-3">
+            <div className="glass-card p-5 sm:p-6 space-y-3 sm:col-span-2 lg:col-span-1">
               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                 <Globe className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">Tested in African Reality</h3>
+              <h3 className="text-base sm:text-lg font-bold text-white">Tested in African Reality</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
                 From intermittent estate gate networks for GateMate to cross-border escrow in PaidSafe, software must be built to function resiliently despite unexpected network drops and infrastructure realities.
               </p>
@@ -506,46 +534,46 @@ export default function Page() {
         </section>
 
         {/* Section 04: Credentials & Certifications */}
-        <section id="credentials" className="section-shell py-24 border-t border-white/5">
-          <div className="grid lg:grid-cols-12 gap-12">
+        <section id="credentials" className="section-shell py-16 sm:py-24 border-t border-white/5">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12">
             <div className="lg:col-span-4 space-y-4">
               <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest">
                 <span>04 // CREDENTIALS &amp; DEGREES</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
                 Trust is verified, not assumed.
               </h2>
-              <p className="text-sm text-zinc-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                 Dual background spanning academic Computer Science and practical B.Sc. (Hons) Cybersecurity, validated with recognized industry accreditations.
               </p>
 
-              <div className="pt-4">
+              <div className="pt-2 sm:pt-4">
                 <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-2">
                   In Progress &amp; Target Certifications:
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  <span className="text-xs font-mono px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-950/30 text-cyan-300">
+                  <span className="text-xs font-mono px-2.5 sm:px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-950/30 text-cyan-300">
                     CompTIA Security+
                   </span>
-                  <span className="text-xs font-mono px-3 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300">
+                  <span className="text-xs font-mono px-2.5 sm:px-3 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300">
                     Microsoft SC-900
                   </span>
-                  <span className="text-xs font-mono px-3 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300">
+                  <span className="text-xs font-mono px-2.5 sm:px-3 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300">
                     eJPT (Junior Penetration Tester)
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-6">
+            <div className="lg:col-span-8 space-y-5 sm:space-y-6">
               {/* Education & Experience Rows */}
-              <div className="glass-card p-6 sm:p-8 space-y-6">
+              <div className="glass-card p-5 sm:p-8 space-y-5 sm:space-y-6">
                 <div>
-                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                  <div className="flex flex-wrap items-center justify-between text-xs font-mono text-cyan-400 mb-1 gap-1">
                     <span>ACADEMIC DEGREES</span>
                     <span>MIVA OPEN UNIVERSITY</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
                     B.Sc. (Hons) in Cybersecurity &amp; Computer Science Degree
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
@@ -553,12 +581,12 @@ export default function Page() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/5 pt-6">
-                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                <div className="border-t border-white/5 pt-5 sm:pt-6">
+                  <div className="flex flex-wrap items-center justify-between text-xs font-mono text-cyan-400 mb-1 gap-1">
                     <span>PRACTICE &amp; LEADERSHIP</span>
                     <span>2024 — PRESENT</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
                     Director · Aquamy Integrated Solutions Ltd
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
@@ -566,12 +594,12 @@ export default function Page() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/5 pt-6">
-                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                <div className="border-t border-white/5 pt-5 sm:pt-6">
+                  <div className="flex flex-wrap items-center justify-between text-xs font-mono text-cyan-400 mb-1 gap-1">
                     <span>ENTERPRISE GRC &amp; VAPT</span>
                     <span>LAGOS / REMOTE</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
                     SIWES · Digital Encode Limited
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
@@ -579,12 +607,12 @@ export default function Page() {
                   </p>
                 </div>
 
-                <div className="border-t border-white/5 pt-6">
-                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                <div className="border-t border-white/5 pt-5 sm:pt-6">
+                  <div className="flex flex-wrap items-center justify-between text-xs font-mono text-cyan-400 mb-1 gap-1">
                     <span>RECOGNITION</span>
                     <span>JULY 2026</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
                     The Udara Project · Crew Meridian
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
@@ -594,16 +622,16 @@ export default function Page() {
               </div>
 
               {/* Accreditations List */}
-              <div className="glass-card p-6 space-y-3">
-                <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-3">
+              <div className="glass-card p-5 sm:p-6 space-y-3">
+                <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-2 sm:mb-3">
                   Verified Industry Certifications:
                 </span>
 
                 <div className="space-y-2">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-cyan-500/20 transition-all gap-2">
                     <div>
-                      <div className="font-semibold text-sm text-white">API Security Fundamentals &apos;25</div>
-                      <div className="text-xs text-zinc-400">APIsec University · Verified Credential</div>
+                      <div className="font-semibold text-xs sm:text-sm text-white">API Security Fundamentals &apos;25</div>
+                      <div className="text-[11px] text-zinc-400">APIsec University · Verified Credential</div>
                     </div>
                     <a
                       href="https://www.credly.com/badges/31309eaa-1815-4c66-87b2-5ceca8019905"
@@ -618,24 +646,24 @@ export default function Page() {
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 gap-2">
                     <div>
-                      <div className="font-semibold text-sm text-white">Introduction to Cybersecurity</div>
-                      <div className="text-xs text-zinc-400">Cisco Networking Academy · Jul 4 2026</div>
+                      <div className="font-semibold text-xs sm:text-sm text-white">Introduction to Cybersecurity</div>
+                      <div className="text-[11px] text-zinc-400">Cisco Networking Academy · Jul 4 2026</div>
                     </div>
                     <span className="text-xs font-mono text-zinc-400">Accredited</span>
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 gap-2">
                     <div>
-                      <div className="font-semibold text-sm text-white">Operating Systems Basics</div>
-                      <div className="text-xs text-zinc-400">Cisco Networking Academy via Miva · Nov 22 2025</div>
+                      <div className="font-semibold text-xs sm:text-sm text-white">Operating Systems Basics</div>
+                      <div className="text-[11px] text-zinc-400">Cisco Networking Academy via Miva · Nov 22 2025</div>
                     </div>
                     <span className="text-xs font-mono text-zinc-400">Accredited</span>
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 gap-2">
                     <div>
-                      <div className="font-semibold text-sm text-white">PCI Compliance (Foundation)</div>
-                      <div className="text-xs text-zinc-400">Qualys · Jun 26 2025</div>
+                      <div className="font-semibold text-xs sm:text-sm text-white">PCI Compliance (Foundation)</div>
+                      <div className="text-[11px] text-zinc-400">Qualys · Jun 26 2025</div>
                     </div>
                     <span className="text-xs font-mono text-zinc-400">Accredited</span>
                   </div>
@@ -646,22 +674,22 @@ export default function Page() {
         </section>
 
         {/* Section 05: Capabilities */}
-        <section id="capabilities" className="section-shell py-24 border-t border-white/5">
-          <div className="mb-14">
-            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+        <section id="capabilities" className="section-shell py-16 sm:py-24 border-t border-white/5">
+          <div className="mb-10 sm:mb-14">
+            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-2 sm:mb-3">
               <span>05 // CAPABILITIES &amp; WEAPONS OF CHOICE</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
               One brain. Three edges.
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 sm:p-8 space-y-4">
-              <div className="h-12 w-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                <Shield className="w-6 h-6" />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="glass-card p-5 sm:p-8 space-y-4">
+              <div className="h-11 sm:h-12 w-11 sm:w-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <Shield className="w-5 sm:w-6 h-5 sm:h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white">Defensive Cybersecurity</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-white">Defensive Cybersecurity</h3>
               <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 font-mono">
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
@@ -686,11 +714,11 @@ export default function Page() {
               </ul>
             </div>
 
-            <div className="glass-card p-6 sm:p-8 space-y-4">
-              <div className="h-12 w-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                <Code2 className="w-6 h-6" />
+            <div className="glass-card p-5 sm:p-8 space-y-4">
+              <div className="h-11 sm:h-12 w-11 sm:w-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <Code2 className="w-5 sm:w-6 h-5 sm:h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white">Full-Stack Systems</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-white">Full-Stack Systems</h3>
               <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 font-mono">
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
@@ -715,11 +743,11 @@ export default function Page() {
               </ul>
             </div>
 
-            <div className="glass-card p-6 sm:p-8 space-y-4">
-              <div className="h-12 w-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-                <Sparkles className="w-6 h-6" />
+            <div className="glass-card p-5 sm:p-8 space-y-4 sm:col-span-2 lg:col-span-1">
+              <div className="h-11 sm:h-12 w-11 sm:w-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <Sparkles className="w-5 sm:w-6 h-5 sm:h-6" />
               </div>
-              <h3 className="text-xl font-bold text-white">AI-Augmented Velocity</h3>
+              <h3 className="text-lg sm:text-xl font-bold text-white">AI-Augmented Velocity</h3>
               <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 font-mono">
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
@@ -727,7 +755,7 @@ export default function Page() {
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-                  Antigravity IDE &amp; Copilot Orchestration
+                  Antigravity IDE &amp; Copilot
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
@@ -747,27 +775,24 @@ export default function Page() {
         </section>
 
         {/* Section 06: Contact / Aquamy */}
-        <section id="contact" className="section-shell py-24 border-t border-white/5">
-          <div className="glass-card p-8 sm:p-14 relative overflow-hidden">
+        <section id="contact" className="section-shell py-16 sm:py-24 border-t border-white/5">
+          <div className="glass-card p-5 sm:p-10 lg:p-14 relative overflow-hidden">
             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest">
                   <span>GET IN TOUCH // AQUAMY</span>
                 </div>
-                <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
                   Have a hard security or software challenge?
                 </h2>
-                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                <p className="text-zinc-300 text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
                   Whether you need to engineer a resilient web system, protect your application against vulnerabilities, or partner with Aquamy Integrated Solutions Ltd in Abuja, my inbox is open.
                 </p>
 
-                <div className="pt-2 flex flex-wrap gap-3">
-                  <a
-                    href="mailto:musaadamsaddiq@gmail.com"
-                    className="btn-primary"
-                  >
+                <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                  <a href="mailto:musaadamsaddiq@gmail.com" className="btn-primary w-full sm:w-auto">
                     <Mail className="w-4 h-4" />
                     <span>Send Email Directly</span>
                   </a>
@@ -775,7 +800,7 @@ export default function Page() {
                     href="https://wa.me/2348068258313"
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-secondary"
+                    className="btn-secondary w-full sm:w-auto"
                   >
                     <MessageSquare className="w-4 h-4 text-emerald-400" />
                     <span>Chat on WhatsApp</span>
@@ -784,22 +809,22 @@ export default function Page() {
               </div>
 
               <div className="lg:col-span-5 space-y-3 font-mono text-xs text-zinc-300">
-                <div className="rounded-xl border border-white/10 bg-black/40 p-4 space-y-3">
+                <div className="rounded-xl border border-white/10 bg-black/40 p-3.5 sm:p-4 space-y-2.5 sm:space-y-3">
                   <div className="text-zinc-500 text-[10px] uppercase tracking-wider">Direct Coordinates:</div>
 
                   <a
                     href="mailto:musaadamsaddiq@gmail.com"
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                    className="flex items-center gap-2.5 sm:gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors break-all"
                   >
                     <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span className="truncate">musaadamsaddiq@gmail.com</span>
+                    <span>musaadamsaddiq@gmail.com</span>
                   </a>
 
                   <a
                     href="https://github.com/diksad01"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                    className="flex items-center gap-2.5 sm:gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
                     <GithubIcon className="w-4 h-4 text-cyan-400 shrink-0" />
                     <span>github.com/diksad01</span>
@@ -809,17 +834,17 @@ export default function Page() {
                     href="https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                    className="flex items-center gap-2.5 sm:gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
                     <LinkedinIcon className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>LinkedIn / Saddiq Musa Adam</span>
+                    <span className="truncate">LinkedIn / Saddiq Musa Adam</span>
                   </a>
 
                   <a
                     href="https://wa.me/2348068258313"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                    className="flex items-center gap-2.5 sm:gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
                     <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>WhatsApp: +234 806 825 8313</span>
@@ -829,7 +854,7 @@ export default function Page() {
                     href="https://www.instagram.com/diksad01"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                    className="flex items-center gap-2.5 sm:gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
                     <InstagramIcon className="w-4 h-4 text-cyan-400 shrink-0" />
                     <span>Instagram / @diksad01</span>
@@ -840,9 +865,9 @@ export default function Page() {
           </div>
 
           {/* Footer */}
-          <footer className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+          <footer className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
             <div>
-              © {new Date().getFullYear()} Saddiq Musa Adam (Diksad) · saddiqmusa.tech. All rights reserved.
+              © {new Date().getFullYear()} Saddiq Musa Adam (diksad01) · saddiqmusa.tech. All rights reserved.
             </div>
             <div className="flex items-center gap-2">
               <span>Engineered in Abuja, Nigeria</span>
