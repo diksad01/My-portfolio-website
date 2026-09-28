@@ -1,27 +1,832 @@
 import type { ReactNode } from 'react'
-import { ArrowUpRight, Link, Mail, MapPin, ShieldCheck, Terminal } from 'lucide-react'
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Code2,
+  ExternalLink,
+  Flame,
+  Globe,
+  Lock,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Zap,
+} from 'lucide-react'
 
-const projects = [
-  { number: '01', name: 'GateMate', type: 'Founder / Lead developer', description: 'QR-based visitor management SaaS for Nigerian gated estates. Built around a guards module and super admin portal, with WhatsApp QR invites planned next.', stack: 'Next.js · Express · Firebase Auth · Firestore', links: [{ label: 'Live product', href: 'https://gate-mate.vercel.app' }, { label: 'GitHub', href: 'https://github.com/diksad01/GateMate' }] },
-  { number: '02', name: 'PaidSafe', type: 'Crew lead · Crew Meridian', description: 'AI-powered escrow and milestone-contract platform for African freelancers. Shipped in six weeks for The Build 2026 with co-founders in Kenya and Ethiopia; placed 5th of 43 African teams.', stack: 'React · Vite · TypeScript · Node.js · Express · Firebase · Flutterwave · OpenRouter', links: [] },
-  { number: '03', name: 'Hinata Nexus Prime', type: 'Aquamy product', description: 'A security-first AI platform with a prompt-injection firewall, token-based metering and an admin command center — built to make powerful AI systems safer to operate.', stack: 'Next.js · Firebase · OpenRouter', links: [] },
+function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  )
+}
+
+function LinkedinIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  )
+}
+
+function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg>
+  )
+}
+import { AbujaStatus } from '@/components/AbujaStatus'
+import { SecurityConsole } from '@/components/SecurityConsole'
+
+interface Project {
+  number: string
+  name: string
+  tagline: string
+  role: string
+  description: string
+  impact?: string
+  stack: string[]
+  links: { label: string; href: string; primary?: boolean }[]
+}
+
+const projects: Project[] = [
+  {
+    number: '01',
+    name: 'GateMate',
+    tagline: 'Physical Estate Security & Visitor Management SaaS',
+    role: 'Founder & Lead Developer',
+    description:
+      'QR-based visitor authentication platform specifically engineered for Nigerian gated estates. Eliminates security gate bottlenecks with a streamlined guards mobile module, comprehensive super admin oversight portal, and upcoming WhatsApp QR guest invitation integration.',
+    impact: 'Resolves physical security and unverified visitor entry across estate access points.',
+    stack: ['Next.js', 'Express', 'Firebase Auth', 'Firestore', 'QR Engine'],
+    links: [
+      { label: 'Live Product', href: 'https://gate-mate.vercel.app', primary: true },
+      { label: 'Source Code', href: 'https://github.com/diksad01/GateMate' },
+    ],
+  },
+  {
+    number: '02',
+    name: 'PaidSafe',
+    tagline: 'AI-Powered Cross-Border Escrow Platform',
+    role: 'Crew Lead · Crew Meridian',
+    description:
+      'AI-powered milestone contract and escrow platform designed to solve trust deficits for African freelancers. As crew lead, I led a distributed engineering team across Nigeria, Kenya, and Ethiopia from conceptual blank canvas to full production competition deployment in six weeks.',
+    impact: 'Ranked 5th out of 43 African engineering teams at The Build 2026 hackathon.',
+    stack: ['React', 'Vite', 'TypeScript', 'Node.js', 'Express', 'Firebase', 'Flutterwave', 'OpenRouter'],
+    links: [
+      { label: 'The Build 2026 Finalist', href: 'https://github.com/diksad01', primary: true },
+    ],
+  },
+  {
+    number: '03',
+    name: 'Hinata Nexus Prime',
+    tagline: 'Defense-in-Depth AI Gateway & Prompt Firewall',
+    role: 'Aquamy Product',
+    description:
+      'A security-first AI governance platform featuring an adversarial prompt-injection firewall, token-based rate metering, and an administrative telemetry command center built to ensure LLM systems resist jailbreaks and unauthorized privilege escalations.',
+    impact: 'Engineered based on my undergraduate cybersecurity thesis research on prompt injection mitigation.',
+    stack: ['Next.js', 'Firebase', 'OpenRouter', 'Python', 'Flask Rules Engine'],
+    links: [
+      { label: 'Explore Architecture', href: '#mindset', primary: true },
+    ],
+  },
 ]
-const smallerBuilds = ['ForgeIDE', 'VaultKit', 'SomniWatch', 'After Dark', 'QR Meal Verification']
-function SectionLabel({ index, children }: { index: string; children: ReactNode }) { return <p className="section-label"><span>{index}</span>{children}</p> }
+
+const smallerBuilds = [
+  { name: 'ForgeIDE', tag: 'Developer Tools' },
+  { name: 'VaultKit', tag: 'Encrypted Storage' },
+  { name: 'SomniWatch', tag: 'Telemetry & Health' },
+  { name: 'After Dark', tag: 'Creative Interface' },
+  { name: 'QR Meal Verification', tag: 'Identity / Auth' },
+]
 
 export default function Page() {
-  const personSchema = { '@context': 'https://schema.org', '@type': 'Person', name: 'Saddiq Musa Adam', alternateName: 'Diksad', jobTitle: 'Cybersecurity Practitioner and Full-Stack Developer', worksFor: { '@type': 'Organization', name: 'Aquamy Integrated Solutions Ltd' }, alumniOf: { '@type': 'EducationalOrganization', name: 'Miva Open University' }, address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressCountry: 'NG' }, knowsAbout: ['penetration testing', 'vulnerability scanning', 'API security', 'PCI DSS', 'ISO 27001', 'prompt-injection defense', 'React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Firebase', 'AI-augmented development'], sameAs: ['https://github.com/diksad01', 'https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a'] }
-  return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
-    <main id="top">
-      <header className="site-header"><a className="wordmark" href="#top" aria-label="Saddiq Musa Adam home">SMA<span>/</span>01</a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav><a className="header-status" href="#contact"><span className="status-dot" />Available for select work</a></header>
-      <section className="hero section-shell"><div className="hero-kicker"><span className="eyebrow-mark">//</span> Abuja, Nigeria · Cybersecurity × Software</div><h1>Saddiq<br /><em>Musa Adam</em></h1><div className="hero-bottom"><p className="hero-intro">Cybersecurity practitioner and full-stack developer who finds weaknesses in systems, then builds products that don&apos;t have them.</p><div className="hero-actions"><a className="button button-primary" href="#work">See the work <ArrowUpRight aria-hidden="true" /></a><a className="button button-ghost" href="#contact">Get in touch <ArrowUpRight aria-hidden="true" /></a></div></div><div className="proof-grid" aria-label="Proof points"><div><strong>01</strong><span>Cybersecurity degree<br />completed · Miva Open University</span></div><div><strong>04</strong><span>Industry certifications<br />and counting</span></div><div><strong>05<span className="proof-small"> / 43</span></strong><span>The Build 2026<br />African teams · Crew Meridian</span></div></div></section>
-      <section id="work" className="section-shell section-block"><SectionLabel index="01">Selected work</SectionLabel><div className="section-heading"><h2>Built for the<br /><span>real world.</span></h2><p>Products where security is not a line item at the end — it is part of the architecture from the first commit.</p></div><div className="projects-list">{projects.map((project) => <article className="project-card" key={project.name}><div className="project-number">{project.number}</div><div className="project-main"><div className="project-meta"><span>{project.type}</span><span className="project-line" /></div><h3>{project.name}</h3><p>{project.description}</p><p className="stack">{project.stack}</p>{project.links.length > 0 && <div className="project-links">{project.links.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer">{link.label}<ArrowUpRight aria-hidden="true" /></a>)}</div>}</div></article>)}</div><div className="smaller-builds"><div><span className="mini-label">Also in the lab</span><h3>Smaller builds<span className="accent">.</span></h3></div><div className="build-tags">{smallerBuilds.map((build) => <span key={build}>{build}</span>)}</div></div></section>
-      <section id="credentials" className="section-shell section-block credentials-section"><SectionLabel index="02">Credentials</SectionLabel><div className="credentials-grid"><div><h2>Trust is<br /><span>earned.</span></h2><p className="credential-note">A practical security foundation, tested in production and in the field.</p></div><div className="credential-content"><div className="credential-row"><span className="row-label">Education</span><div><h3>Cybersecurity · Miva Open University</h3><p>Degree completed. Undergraduate thesis: a prompt-injection firewall built in Python and Flask, completed and defended.</p><h3>Computer Science</h3></div></div><div className="credential-row"><span className="row-label">Experience</span><div><h3>Director · Aquamy Integrated Solutions Ltd</h3><p>Abuja — web development, cybersecurity services and digital training.</p><h3>SIWES · Digital Encode Limited</h3><p>Lagos / remote — GRC work covering PCI DSS, ISO 27001, VAPT and API security.</p></div></div><div className="credential-row"><span className="row-label">In progress</span><div className="cert-pills"><span>CompTIA Security+</span><span>Microsoft SC-900</span><span>eJPT</span></div></div><div className="credential-row certifications"><span className="row-label">Certifications</span><div className="cert-list"><details><summary><span>Introduction to Cybersecurity</span><small>Cisco Networking Academy · Jul 4 2026</small></summary><p>Foundational cybersecurity concepts, threats and defensive practices.</p></details><details><summary><span>Operating Systems Basics</span><small>Cisco Networking Academy via Miva · Nov 22 2025</small></summary><p>Operating system fundamentals and administration concepts.</p></details><details><summary><span>API Security Fundamentals &apos;25</span><small>APIsec University · Nov 9 2025 · Verify credential</small></summary><p><a href="https://www.credly.com/badges/31309eaa-1815-4c66-87b2-5ceca8019905" target="_blank" rel="noreferrer">View credential on Credly <ArrowUpRight aria-hidden="true" /></a></p></details><details><summary><span>PCI Compliance (Foundation)</span><small>Qualys · Jun 26 2025</small></summary><p>Payment-card security and compliance foundations.</p></details></div></div></div></div></section>
-      <section className="section-shell section-block skills-section"><SectionLabel index="03">Capabilities</SectionLabel><div className="skills-grid"><div><h2>Three ways<br />I think.</h2></div><div className="skill-column"><ShieldCheck aria-hidden="true" /><h3>Security</h3><p>Penetration testing<br />Vulnerability scanning / VAPT<br />API security<br />PCI DSS &amp; ISO 27001 compliance<br />Prompt-injection defense<br />Kali Linux / Linux administration</p></div><div className="skill-column"><Terminal aria-hidden="true" /><h3>Engineering</h3><p>React · Vite · TypeScript<br />Next.js · Node.js · Express<br />Python · Flask<br />Firebase / Firestore<br />Electron</p></div><div className="skill-column"><span className="ai-mark">AI</span><h3>AI-augmented development</h3><p>Directing AI agents for production code<br />Antigravity IDE · GitHub Copilot<br />OpenRouter model routing<br />Ollama</p></div></div></section>
-      <section id="contact" className="contact-section"><div className="section-shell contact-inner"><SectionLabel index="04">Contact / Aquamy</SectionLabel><div className="contact-grid"><div><h2>Let&apos;s build<br /><em>something<br />resilient.</em></h2></div><div className="contact-copy"><p>Aquamy Integrated Solutions Ltd helps ambitious teams ship better on the web, reduce security risk and train the people behind the systems.</p><div className="contact-links"><a href="mailto:musaadamsaddiq@gmail.com"><Mail aria-hidden="true" />musaadamsaddiq@gmail.com</a><a href="https://github.com/diksad01" target="_blank" rel="noreferrer"><Link aria-hidden="true" />github.com/diksad01</a><a href="https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a" target="_blank" rel="noreferrer"><Link aria-hidden="true" />LinkedIn / Saddiq Musa Adam</a><a href="https://wa.me/2348068258313" target="_blank" rel="noreferrer"><MapPin aria-hidden="true" />WhatsApp · 08068283513</a><a href="https://www.instagram.com/diksad01" target="_blank" rel="noreferrer"><Link aria-hidden="true" />Instagram / @diksad01</a></div></div></div><footer><span>© {new Date().getFullYear()} Saddiq Musa Adam</span><span>Built in Abuja · Aquamy Integrated Solutions Ltd</span><a href="#top">Back to top ↑</a></footer></div></section>
-    </main>
-  </>
+  const personSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Saddiq Musa Adam',
+    alternateName: 'Diksad',
+    jobTitle: 'Cybersecurity Practitioner and Full-Stack Developer',
+    worksFor: { '@type': 'Organization', name: 'Aquamy Integrated Solutions Ltd' },
+    alumniOf: { '@type': 'EducationalOrganization', name: 'Miva Open University' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressCountry: 'NG' },
+    knowsAbout: [
+      'penetration testing',
+      'vulnerability scanning',
+      'API security',
+      'PCI DSS',
+      'ISO 27001',
+      'prompt-injection defense',
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Node.js',
+      'Python',
+      'Firebase',
+      'AI-augmented development',
+    ],
+    sameAs: [
+      'https://github.com/diksad01',
+      'https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a',
+      'https://www.instagram.com/diksad01',
+    ],
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+
+      <main id="top" className="min-h-screen">
+        {/* Navigation Bar */}
+        <header className="site-header">
+          <div className="header-container">
+            <a href="#top" className="brand-mark group" aria-label="Saddiq Musa Adam Home">
+              <span className="brand-dot group-hover:scale-125 transition-transform" />
+              <span className="tracking-tight text-white font-semibold">
+                SADDIQ<span className="text-cyan-400 font-mono text-xs ml-1.5 px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/20">SMA</span>
+              </span>
+            </a>
+
+            <nav className="hidden md:flex nav-links" aria-label="Primary Navigation">
+              <a href="#work">Flagship Work</a>
+              <a href="#mindset">Philosophy &amp; Lab</a>
+              <a href="#credentials">Credentials</a>
+              <a href="#capabilities">Capabilities</a>
+              <a href="#contact">Contact</a>
+            </nav>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 text-xs font-mono rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1.5 text-cyan-300 hover:bg-cyan-900/40 hover:border-cyan-400 transition-all shadow-[0_0_15px_-3px_rgba(0,242,254,0.2)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              Let&apos;s Connect
+            </a>
+          </div>
+        </header>
+
+        {/* Hero Section */}
+        <section className="section-shell hero-wrapper">
+          {/* Top Status Bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-10 border-b border-white/5">
+            <AbujaStatus />
+            <div className="flex items-center gap-4 text-xs font-mono text-zinc-400">
+              <span className="text-cyan-400/80">01 // 05</span>
+              <span className="hidden md:inline text-zinc-600">•</span>
+              <span className="hidden md:inline">Director at Aquamy Integrated Solutions</span>
+            </div>
+          </div>
+
+          {/* Main Hero Content Grid */}
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center pt-12 pb-16">
+            {/* Copy Column */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-xs font-mono tracking-wider uppercase">
+                <Shield className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Cybersecurity Practitioner × Full-Stack Engineer</span>
+              </div>
+
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
+                Engineering software{' '}
+                <span className="font-serif italic font-normal text-cyan-gradient">resilient enough</span>{' '}
+                for the real world.
+              </h1>
+
+              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl font-normal">
+                I turn high-risk, ambitious ideas into software people can depend on — from fortified fintech escrow and physical estate security to AI platforms built to resist adversarial prompt injection. Based in Abuja, directing Aquamy.
+              </p>
+
+              {/* CTAs */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a href="#work" className="btn-primary">
+                  Explore Selected Work
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <a href="#mindset" className="btn-secondary">
+                  <Terminal className="w-4 h-4 text-cyan-400" />
+                  Test Security Sandbox
+                </a>
+              </div>
+
+              {/* Social / Direct Channels */}
+              <div className="flex items-center gap-5 pt-4 text-zinc-400 text-xs font-mono">
+                <a
+                  href="https://github.com/diksad01"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                  <span>github/diksad01</span>
+                </a>
+                <span className="text-zinc-700">/</span>
+                <a
+                  href="https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+                <span className="text-zinc-700">/</span>
+                <a
+                  href="https://wa.me/2348068258313"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-emerald-400" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Portrait Column */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="w-full max-w-md hero-portrait-container">
+                <div className="hero-portrait-glow" />
+                <div className="portrait-card">
+                  <img
+                    src="/profile-saddiq.jpg"
+                    alt="Saddiq Musa Adam - Cybersecurity Practitioner and Engineer in Abuja"
+                    className="w-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#05070d] via-[#05070d]/80 to-transparent p-5 pt-12">
+                    <div className="flex items-center justify-between text-xs font-mono text-zinc-300">
+                      <div>
+                        <div className="font-semibold text-white text-sm">Saddiq Musa Adam</div>
+                        <div className="text-cyan-400 text-[11px]">Director · Aquamy Integrated Solutions</div>
+                      </div>
+                      <div className="text-right">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-[10px]">
+                          Abuja, NG
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Proof Grid Highlights */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-white/5">
+            <div className="glass-card p-5">
+              <div className="text-3xl font-serif text-white font-medium">05<span className="text-cyan-400 text-lg font-mono"> / 43</span></div>
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">The Build 2026</p>
+              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                Led Crew Meridian to 5th place across 43 pan-African teams.
+              </p>
+            </div>
+
+            <div className="glass-card p-5">
+              <div className="text-3xl font-serif text-cyan-300 font-medium">01</div>
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Thesis Defended</p>
+              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                Cybersecurity degree completed; authored prompt-injection firewall.
+              </p>
+            </div>
+
+            <div className="glass-card p-5">
+              <div className="text-3xl font-serif text-white font-medium">04<span className="text-cyan-400 text-lg font-mono">+</span></div>
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Certifications</p>
+              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                Cisco, APIsec University &amp; Qualys PCI accredited.
+              </p>
+            </div>
+
+            <div className="glass-card p-5">
+              <div className="text-3xl font-serif text-cyan-300 font-medium">100%</div>
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Defensive Craft</p>
+              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                Built for adversarial resilience and offline reliability in Africa.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 02: Flagship Work */}
+        <section id="work" className="section-shell py-24 border-t border-white/5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+            <div>
+              <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+                <span>02 // FLAGSHIP WORK</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                Built to hold up under pressure.
+              </h2>
+            </div>
+            <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
+              Real software operating against real-world friction: payments, estate access control, AI safety, and system resilience.
+            </p>
+          </div>
+
+          <div className="space-y-8">
+            {projects.map((project) => (
+              <article
+                key={project.name}
+                className="glass-card p-6 sm:p-10 border border-white/5 hover:border-cyan-500/30 transition-all duration-300"
+              >
+                <div className="grid lg:grid-cols-12 gap-8 items-start">
+                  <div className="lg:col-span-3">
+                    <div className="font-mono text-cyan-400 text-sm font-semibold tracking-wider mb-2">
+                      {project.number} // PROJECT
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      {project.name}
+                    </h3>
+                    <div className="text-xs text-zinc-400 font-mono mt-1 mb-4">{project.role}</div>
+                    <div className="text-xs text-cyan-300/90 font-medium bg-cyan-950/40 border border-cyan-500/20 px-3 py-1.5 rounded-lg inline-block">
+                      {project.tagline}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-9 space-y-5">
+                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    {project.impact && (
+                      <div className="flex items-start gap-2.5 text-xs sm:text-sm text-cyan-200/90 bg-cyan-950/20 border-l-2 border-cyan-400 p-3 rounded-r-lg">
+                        <Sparkles className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                        <span><strong>Outcome:</strong> {project.impact}</span>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-2 pt-2">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[11px] text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {project.links.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-3 pt-3">
+                        {project.links.map((link) => (
+                          <a
+                            key={link.label}
+                            href={link.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={link.primary ? 'btn-primary text-xs py-2 px-4' : 'btn-secondary text-xs py-2 px-4'}
+                          >
+                            <span>{link.label}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Smaller Builds / Lab */}
+          <div className="mt-12 glass-card p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <span className="font-mono text-cyan-400 text-xs uppercase tracking-wider">The Innovation Lab</span>
+                <h4 className="text-xl font-bold text-white mt-1">Smaller Builds &amp; Explorations</h4>
+              </div>
+              <p className="text-xs text-zinc-400 max-w-sm">
+                Rapid prototypes, security scripts, and internal utilities developed at Aquamy and in personal research.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              {smallerBuilds.map((build) => (
+                <div
+                  key={build.name}
+                  className="rounded-xl border border-white/5 bg-white/[0.02] p-3 hover:border-cyan-400/40 hover:bg-cyan-950/20 transition-all text-center group"
+                >
+                  <div className="font-semibold text-sm text-zinc-200 group-hover:text-cyan-300 transition-colors">
+                    {build.name}
+                  </div>
+                  <div className="text-[10px] font-mono text-zinc-500 mt-1">{build.tag}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 03: Philosophy & Personal Lab */}
+        <section id="mindset" className="section-shell py-24 border-t border-white/5">
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+              <span>03 // PERSONAL MINDSET &amp; THE LAB</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              How I think, defend, and build.
+            </h2>
+            <p className="text-sm text-zinc-400 max-w-2xl mt-3 leading-relaxed">
+              I believe the most dangerous code is the kind written assuming everything will go right. Here is my approach to engineering and an interactive sandbox to test adversarial prompt-injection defenses.
+            </p>
+          </div>
+
+          {/* Interactive Security Console */}
+          <div className="mb-16">
+            <SecurityConsole />
+          </div>
+
+          {/* Three Pillars */}
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="glass-card p-6 space-y-3">
+              <div className="h-10 w-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-white">Defensive by Design</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Security is not an afterthought or an auditor checklist. Whether designing API auth token flows, database rule schemas in Firestore, or prompt-injection firewalls, systems must contain failures gracefully by default.
+              </p>
+            </div>
+
+            <div className="glass-card p-6 space-y-3">
+              <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <Zap className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-white">High-Agency AI Craft</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                I direct multi-agent coding workflows, Antigravity IDE, and modern LLM pipelines to move with the speed of an entire engineering squad while maintaining strict code auditing and architecture control.
+              </p>
+            </div>
+
+            <div className="glass-card p-6 space-y-3">
+              <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Globe className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-white">African Reality-Tested</h3>
+              <p className="text-xs text-zinc-400 leading-relaxed">
+                Building in Nigeria means taking network latency, offline edge cases, and trust hurdles seriously. Products like GateMate and PaidSafe survive because they were designed for real friction.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 04: Credentials & Certifications */}
+        <section id="credentials" className="section-shell py-24 border-t border-white/5">
+          <div className="grid lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-4 space-y-4">
+              <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest">
+                <span>04 // CREDENTIALS</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                Trust is verified, not assumed.
+              </h2>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                A rigorous foundation in academic computer science and practical cybersecurity, backed by recognized industry certifications.
+              </p>
+
+              <div className="pt-4">
+                <span className="text-xs font-mono text-zinc-400 uppercase tracking-wider block mb-2">
+                  In Progress &amp; Target Certifications:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <span className="text-xs font-mono px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-950/30 text-cyan-300">
+                    CompTIA Security+
+                  </span>
+                  <span className="text-xs font-mono px-3 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300">
+                    Microsoft SC-900
+                  </span>
+                  <span className="text-xs font-mono px-3 py-1 rounded-md border border-zinc-800 bg-zinc-900/60 text-zinc-300">
+                    eJPT (Junior Penetration Tester)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 space-y-6">
+              {/* Education & Experience Rows */}
+              <div className="glass-card p-6 sm:p-8 space-y-6">
+                <div>
+                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                    <span>ACADEMIC FOUNDATION</span>
+                    <span>COMPLETED &amp; DEFENDED</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">
+                    B.Sc. Cybersecurity · Miva Open University
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
+                    Undergraduate thesis focused on constructing a live prompt-injection defensive firewall in Python and Flask, mitigating OWASP top LLM vulnerabilities. Completed and defended with distinction.
+                  </p>
+                </div>
+
+                <div className="border-t border-white/5 pt-6">
+                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                    <span>PRACTICE &amp; LEADERSHIP</span>
+                    <span>2024 — PRESENT</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">
+                    Director · Aquamy Integrated Solutions Ltd
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
+                    Directing technical strategy, secure web application development, cybersecurity advisory, and training programs based in Abuja.
+                  </p>
+                </div>
+
+                <div className="border-t border-white/5 pt-6">
+                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                    <span>ENTERPRISE GRC &amp; VAPT</span>
+                    <span>LAGOS / REMOTE</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">
+                    SIWES · Digital Encode Limited
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
+                    Hands-on Governance, Risk and Compliance (GRC) engagements covering PCI DSS, ISO 27001 standard audits, vulnerability assessment and penetration testing (VAPT), and API security reviews.
+                  </p>
+                </div>
+
+                <div className="border-t border-white/5 pt-6">
+                  <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
+                    <span>RECOGNITION</span>
+                    <span>JULY 2026</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">
+                    The Udara Project · Crew Meridian
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
+                    Certificate of participation in Africa&apos;s largest virtual AI class, issued July 13, 2026 by NSK AI. Commended for active collaboration and engineering agentic AI solutions.
+                  </p>
+                </div>
+              </div>
+
+              {/* Accreditations List */}
+              <div className="glass-card p-6 space-y-3">
+                <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider block mb-3">
+                  Verified Industry Certifications:
+                </span>
+
+                <div className="space-y-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 hover:border-cyan-500/20 transition-all gap-2">
+                    <div>
+                      <div className="font-semibold text-sm text-white">API Security Fundamentals &apos;25</div>
+                      <div className="text-xs text-zinc-400">APIsec University · Verified Credential</div>
+                    </div>
+                    <a
+                      href="https://www.credly.com/badges/31309eaa-1815-4c66-87b2-5ceca8019905"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 font-mono"
+                    >
+                      <span>Verify on Credly</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 gap-2">
+                    <div>
+                      <div className="font-semibold text-sm text-white">Introduction to Cybersecurity</div>
+                      <div className="text-xs text-zinc-400">Cisco Networking Academy · Jul 4 2026</div>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400">Accredited</span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 gap-2">
+                    <div>
+                      <div className="font-semibold text-sm text-white">Operating Systems Basics</div>
+                      <div className="text-xs text-zinc-400">Cisco Networking Academy via Miva · Nov 22 2025</div>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400">Accredited</span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-lg bg-white/[0.02] border border-white/5 gap-2">
+                    <div>
+                      <div className="font-semibold text-sm text-white">PCI Compliance (Foundation)</div>
+                      <div className="text-xs text-zinc-400">Qualys · Jun 26 2025</div>
+                    </div>
+                    <span className="text-xs font-mono text-zinc-400">Accredited</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 05: Capabilities */}
+        <section id="capabilities" className="section-shell py-24 border-t border-white/5">
+          <div className="mb-14">
+            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
+              <span>05 // CAPABILITIES &amp; WEAPONS OF CHOICE</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+              One brain. Three edges.
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="glass-card p-6 sm:p-8 space-y-4">
+              <div className="h-12 w-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                <Shield className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-white">Defensive Cybersecurity</h3>
+              <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 font-mono">
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  Penetration Testing &amp; VAPT
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  API Security &amp; Auth Auditing
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  Prompt-Injection Defense
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  PCI DSS &amp; ISO 27001 Controls
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                  Kali Linux &amp; Network Hardening
+                </li>
+              </ul>
+            </div>
+
+            <div className="glass-card p-6 sm:p-8 space-y-4">
+              <div className="h-12 w-12 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                <Code2 className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-white">Full-Stack Systems</h3>
+              <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 font-mono">
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  React · Next.js · TypeScript
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  Node.js · Express · REST APIs
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  Python · Flask · Backend Services
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  Firebase · Firestore · Cloud Rules
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                  Vite · TailwindCSS · Electron
+                </li>
+              </ul>
+            </div>
+
+            <div className="glass-card p-6 sm:p-8 space-y-4">
+              <div className="h-12 w-12 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+                <Sparkles className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold text-white">AI-Augmented Velocity</h3>
+              <ul className="text-xs sm:text-sm text-zinc-300 space-y-2 font-mono">
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  Directing AI Multi-Agent Systems
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  Antigravity IDE &amp; Copilot Orchestration
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  OpenRouter Dynamic LLM Routing
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  Ollama Local Inference Workflows
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  Adversarial Red-Teaming of Prompts
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 06: Contact / Aquamy */}
+        <section id="contact" className="section-shell py-24 border-t border-white/5">
+          <div className="glass-card p-8 sm:p-14 relative overflow-hidden">
+            <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest">
+                  <span>GET IN TOUCH // AQUAMY</span>
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                  Have a hard security or software challenge?
+                </h2>
+                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                  Whether you need to build a high-performance web platform, harden your application against vulnerabilities, or partner with Aquamy Integrated Solutions Ltd in Abuja, my inbox is open.
+                </p>
+
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <a
+                    href="mailto:musaadamsaddiq@gmail.com"
+                    className="btn-primary"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send Email Directly</span>
+                  </a>
+                  <a
+                    href="https://wa.me/2348068258313"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-secondary"
+                  >
+                    <MessageSquare className="w-4 h-4 text-emerald-400" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 space-y-3 font-mono text-xs text-zinc-300">
+                <div className="rounded-xl border border-white/10 bg-black/40 p-4 space-y-3">
+                  <div className="text-zinc-500 text-[10px] uppercase tracking-wider">Direct Coordinates:</div>
+
+                  <a
+                    href="mailto:musaadamsaddiq@gmail.com"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span className="truncate">musaadamsaddiq@gmail.com</span>
+                  </a>
+
+                  <a
+                    href="https://github.com/diksad01"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                  >
+                    <GithubIcon className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>github.com/diksad01</span>
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                  >
+                    <LinkedinIcon className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>LinkedIn / Saddiq Musa Adam</span>
+                  </a>
+
+                  <a
+                    href="https://wa.me/2348068258313"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>WhatsApp: +234 806 825 8313</span>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/diksad01"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors"
+                  >
+                    <InstagramIcon className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <span>Instagram / @diksad01</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer */}
+          <footer className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+            <div>
+              © {new Date().getFullYear()} Saddiq Musa Adam (Diksad). All rights reserved.
+            </div>
+            <div className="flex items-center gap-2">
+              <span>Engineered in Abuja, Nigeria</span>
+              <span>·</span>
+              <span className="text-zinc-400">Aquamy Integrated Solutions Ltd</span>
+            </div>
+            <a href="#top" className="hover:text-cyan-400 transition-colors">
+              Back to Top ↑
+            </a>
+          </footer>
+        </section>
+      </main>
+    </>
+  )
 }
 
 export const dynamic = 'force-static'
