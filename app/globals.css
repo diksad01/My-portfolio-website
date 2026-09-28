@@ -146,12 +146,18 @@ button, a, summary {
 }
 
 .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 500;
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .nav-links {
+    display: flex !important;
+    align-items: center;
+    gap: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
 }
 
 .nav-links a {

@@ -196,8 +196,8 @@ export default function Page() {
               </span>
             </a>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex nav-links" aria-label="Primary Navigation">
+            {/* Desktop Navigation Links (strictly hidden on mobile, foldables, and tablets) */}
+            <nav className="hidden lg:flex nav-links" aria-label="Primary Navigation">
               <a href="#work">Selected Work</a>
               <a href="#mindset">Firewall &amp; Research</a>
               <a href="#credentials">Credentials</a>
@@ -205,10 +205,10 @@ export default function Page() {
               <a href="#contact">Contact</a>
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <a
                 href="#contact"
-                className="hidden sm:inline-flex items-center gap-2 text-xs font-mono rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1.5 text-cyan-300 hover:bg-cyan-900/40 hover:border-cyan-400 transition-all shadow-[0_0_15px_-3px_rgba(0,242,254,0.2)]"
+                className="hidden sm:inline-flex items-center gap-2 text-xs font-mono rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3 py-1.5 text-cyan-300 hover:bg-cyan-900/40 hover:border-cyan-400 transition-all shadow-[0_0_15px_-3px_rgba(0,242,254,0.2)]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
                 Let&apos;s Connect
@@ -223,25 +223,27 @@ export default function Page() {
         {/* Hero Section */}
         <section className="section-shell hero-wrapper">
           {/* Top Status Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-6 sm:pb-10 border-b border-white/5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 pb-5 sm:pb-8 border-b border-white/5">
             <AbujaStatus />
-            <div className="flex items-center gap-3 text-xs font-mono text-zinc-400">
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono text-zinc-400">
               <span className="text-cyan-400/80">saddiqmusa.tech</span>
-              <span className="hidden md:inline text-zinc-600">•</span>
-              <span className="hidden md:inline">Director at Aquamy Integrated Solutions</span>
+              <span className="text-zinc-600 hidden xs:inline">•</span>
+              <span className="hidden xs:inline">Director at Aquamy</span>
             </div>
           </div>
 
           {/* Main Hero Content Grid */}
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center pt-8 sm:pt-12 pb-12 sm:pb-16">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-8 items-center pt-6 sm:pt-12 pb-12 sm:pb-16">
             {/* Copy Column */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-              <div className="inline-flex max-w-full items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-[11px] sm:text-xs font-mono tracking-wider uppercase">
-                <Shield className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="truncate">Cybersecurity Practitioner × Computer Scientist</span>
+            <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+              <div className="inline-flex max-w-full flex-wrap items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-[10px] sm:text-xs font-mono tracking-wider uppercase">
+                <Shield className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-400 shrink-0" />
+                <span>Cybersecurity Practitioner</span>
+                <span className="text-cyan-600">•</span>
+                <span>Computer Scientist</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.08] break-words">
+              <h1 className="text-[1.65rem] xs:text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.12] break-words">
                 Engineering software{' '}
                 <span className="font-serif italic font-normal text-cyan-gradient">resilient enough</span>{' '}
                 for the real world.
