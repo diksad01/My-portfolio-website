@@ -42,6 +42,7 @@ function InstagramIcon({ className = 'w-4 h-4' }: { className?: string }) {
     </svg>
   )
 }
+
 import { AbujaStatus } from '@/components/AbujaStatus'
 import { SecurityConsole } from '@/components/SecurityConsole'
 
@@ -60,15 +61,14 @@ const projects: Project[] = [
   {
     number: '01',
     name: 'GateMate',
-    tagline: 'Physical Estate Security & Visitor Management SaaS',
+    tagline: 'Physical Estate Security & QR Visitor Management SaaS',
     role: 'Founder & Lead Developer',
     description:
-      'QR-based visitor authentication platform specifically engineered for Nigerian gated estates. Eliminates security gate bottlenecks with a streamlined guards mobile module, comprehensive super admin oversight portal, and upcoming WhatsApp QR guest invitation integration.',
-    impact: 'Resolves physical security and unverified visitor entry across estate access points.',
-    stack: ['Next.js', 'Express', 'Firebase Auth', 'Firestore', 'QR Engine'],
+      'Proprietary QR-based visitor authentication platform engineered specifically for Nigerian gated estates. Eliminates access gate bottlenecks with a dedicated mobile guards module, centralized super admin portal, and WhatsApp QR guest pass integrations.',
+    impact: 'Live in production, protecting physical estate access and resident security in Abuja.',
+    stack: ['Next.js', 'Express', 'Firebase Auth', 'Cloud Firestore', 'QR Security Engine'],
     links: [
-      { label: 'Live Product', href: 'https://gate-mate.vercel.app', primary: true },
-      { label: 'Source Code', href: 'https://github.com/diksad01/GateMate' },
+      { label: 'Visit Official Site', href: 'https://gatemate.com.ng', primary: true },
     ],
   },
   {
@@ -77,7 +77,7 @@ const projects: Project[] = [
     tagline: 'AI-Powered Cross-Border Escrow Platform',
     role: 'Crew Lead · Crew Meridian',
     description:
-      'AI-powered milestone contract and escrow platform designed to solve trust deficits for African freelancers. As crew lead, I led a distributed engineering team across Nigeria, Kenya, and Ethiopia from conceptual blank canvas to full production competition deployment in six weeks.',
+      'Milestone contract and AI-mediated escrow platform designed to solve trust and payment friction for African freelancers. Led a distributed engineering team across Nigeria, Kenya, and Ethiopia from blank page to production build in six weeks.',
     impact: 'Ranked 5th out of 43 African engineering teams at The Build 2026 hackathon.',
     stack: ['React', 'Vite', 'TypeScript', 'Node.js', 'Express', 'Firebase', 'Flutterwave', 'OpenRouter'],
     links: [
@@ -86,15 +86,28 @@ const projects: Project[] = [
   },
   {
     number: '03',
-    name: 'Hinata Nexus Prime',
-    tagline: 'Defense-in-Depth AI Gateway & Prompt Firewall',
-    role: 'Aquamy Product',
+    name: 'Asiwaju Tsunami',
+    tagline: 'High-Traffic Grassroots Advocacy & Digital Campaign Platform',
+    role: 'Lead Architect & Engineer',
     description:
-      'A security-first AI governance platform featuring an adversarial prompt-injection firewall, token-based rate metering, and an administrative telemetry command center built to ensure LLM systems resist jailbreaks and unauthorized privilege escalations.',
-    impact: 'Engineered based on my undergraduate cybersecurity thesis research on prompt injection mitigation.',
-    stack: ['Next.js', 'Firebase', 'OpenRouter', 'Python', 'Flask Rules Engine'],
+      'Engineered a high-concurrency digital advocacy, civic mobilization, and news dissemination platform built to handle substantial concurrent traffic spikes, structured media pipelines, and robust content distribution.',
+    impact: 'High-throughput public web platform serving active grassroots media campaigns.',
+    stack: ['Next.js', 'React', 'TailwindCSS', 'Node.js', 'Cloud Hosting', 'SEO Optimization'],
     links: [
-      { label: 'Explore Architecture', href: '#mindset', primary: true },
+      { label: 'Visit Live Platform', href: 'https://asiwajutsunami.com', primary: true },
+    ],
+  },
+  {
+    number: '04',
+    name: 'Prince Paul Ikonne',
+    tagline: 'Official Leadership, Public Policy & Executive Web Portal',
+    role: 'Digital Strategist & Web Architect',
+    description:
+      'Designed and deployed the official executive web portal, media archive, and public communications infrastructure for Prince Paul Ikonne, integrating institutional branding, high-grade security, and fast media delivery.',
+    impact: 'Executive digital presence delivering institutional thought leadership and initiatives.',
+    stack: ['Modern Web Architecture', 'Responsive UI', 'Media Optimization', 'Cloud Infrastructure'],
+    links: [
+      { label: 'Visit Official Portal', href: 'https://princepaulikonne.com', primary: true },
     ],
   },
 ]
@@ -113,35 +126,52 @@ export default function Page() {
     '@type': 'Person',
     name: 'Saddiq Musa Adam',
     alternateName: 'Diksad',
-    jobTitle: 'Cybersecurity Practitioner and Full-Stack Developer',
-    worksFor: { '@type': 'Organization', name: 'Aquamy Integrated Solutions Ltd' },
-    alumniOf: { '@type': 'EducationalOrganization', name: 'Miva Open University' },
-    address: { '@type': 'PostalAddress', addressLocality: 'Abuja', addressCountry: 'NG' },
+    url: 'https://saddiqmusa.tech',
+    jobTitle: 'Cybersecurity Practitioner and Full-Stack Software Engineer',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Aquamy Integrated Solutions Ltd',
+    },
+    alumniOf: [
+      {
+        '@type': 'EducationalOrganization',
+        name: 'Miva Open University',
+        description: 'B.Sc. (Hons) in Cybersecurity and Computer Science degree',
+      },
+    ],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Abuja',
+      addressCountry: 'NG',
+    },
     knowsAbout: [
-      'penetration testing',
-      'vulnerability scanning',
-      'API security',
-      'PCI DSS',
-      'ISO 27001',
-      'prompt-injection defense',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Node.js',
-      'Python',
-      'Firebase',
-      'AI-augmented development',
+      'Cybersecurity',
+      'Computer Science',
+      'Penetration Testing (VAPT)',
+      'Prompt Injection Defense',
+      'API Security',
+      'PCI DSS & ISO 27001 Compliance',
+      'Full-Stack Web Development',
+      'React & Next.js',
+      'TypeScript & Node.js',
+      'Python & Flask',
+      'Firebase & Cloud Architecture',
+      'Multi-Agent AI Systems',
     ],
     sameAs: [
       'https://github.com/diksad01',
       'https://www.linkedin.com/in/saddiq-musa-adam-a17a6121a',
       'https://www.instagram.com/diksad01',
+      'https://saddiqmusa.tech',
     ],
   }
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
 
       <main id="top" className="min-h-screen">
         {/* Navigation Bar */}
@@ -155,8 +185,8 @@ export default function Page() {
             </a>
 
             <nav className="hidden md:flex nav-links" aria-label="Primary Navigation">
-              <a href="#work">Flagship Work</a>
-              <a href="#mindset">Philosophy &amp; Lab</a>
+              <a href="#work">Selected Work</a>
+              <a href="#mindset">Firewall &amp; Research</a>
               <a href="#credentials">Credentials</a>
               <a href="#capabilities">Capabilities</a>
               <a href="#contact">Contact</a>
@@ -178,7 +208,7 @@ export default function Page() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-10 border-b border-white/5">
             <AbujaStatus />
             <div className="flex items-center gap-4 text-xs font-mono text-zinc-400">
-              <span className="text-cyan-400/80">01 // 05</span>
+              <span className="text-cyan-400/80">saddiqmusa.tech</span>
               <span className="hidden md:inline text-zinc-600">•</span>
               <span className="hidden md:inline">Director at Aquamy Integrated Solutions</span>
             </div>
@@ -190,7 +220,7 @@ export default function Page() {
             <div className="lg:col-span-7 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-xs font-mono tracking-wider uppercase">
                 <Shield className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Cybersecurity Practitioner × Full-Stack Engineer</span>
+                <span>Cybersecurity Practitioner × Computer Scientist</span>
               </div>
 
               <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
@@ -200,7 +230,7 @@ export default function Page() {
               </h1>
 
               <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl font-normal">
-                I turn high-risk, ambitious ideas into software people can depend on — from fortified fintech escrow and physical estate security to AI platforms built to resist adversarial prompt injection. Based in Abuja, directing Aquamy.
+                I am a computer scientist and cybersecurity practitioner who builds software people can trust — from enterprise web platforms and physical estate gate security to AI middleware engineered to intercept adversarial prompt-injection attacks. Based in Abuja, directing Aquamy.
               </p>
 
               {/* CTAs */}
@@ -211,7 +241,7 @@ export default function Page() {
                 </a>
                 <a href="#mindset" className="btn-secondary">
                   <Terminal className="w-4 h-4 text-cyan-400" />
-                  Test Security Sandbox
+                  Test Thesis Prompt Firewall
                 </a>
               </div>
 
@@ -256,7 +286,7 @@ export default function Page() {
                 <div className="portrait-card">
                   <img
                     src="/profile-saddiq.jpg"
-                    alt="Saddiq Musa Adam - Cybersecurity Practitioner and Engineer in Abuja"
+                    alt="Saddiq Musa Adam - Cybersecurity Practitioner and Computer Scientist in Abuja"
                     className="w-full object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#05070d] via-[#05070d]/80 to-transparent p-5 pt-12">
@@ -280,34 +310,34 @@ export default function Page() {
           {/* Proof Grid Highlights */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-white/5">
             <div className="glass-card p-5">
+              <div className="text-3xl font-serif text-white font-medium">02</div>
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Dual Academic Stacks</p>
+              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                Degrees in Computer Science &amp; Cybersecurity (B.Sc. Hons) at Miva Open University.
+              </p>
+            </div>
+
+            <div className="glass-card p-5">
+              <div className="text-3xl font-serif text-cyan-300 font-medium">91.7%</div>
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Firewall Detection</p>
+              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
+                Thesis defense: Calibrated prompt firewall with 0.0% false positives.
+              </p>
+            </div>
+
+            <div className="glass-card p-5">
               <div className="text-3xl font-serif text-white font-medium">05<span className="text-cyan-400 text-lg font-mono"> / 43</span></div>
               <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">The Build 2026</p>
               <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
-                Led Crew Meridian to 5th place across 43 pan-African teams.
+                Led Crew Meridian to 5th place across 43 African engineering teams.
               </p>
             </div>
 
             <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-cyan-300 font-medium">01</div>
-              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Thesis Defended</p>
-              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
-                Cybersecurity degree completed; authored prompt-injection firewall.
-              </p>
-            </div>
-
-            <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-white font-medium">04<span className="text-cyan-400 text-lg font-mono">+</span></div>
+              <div className="text-3xl font-serif text-cyan-300 font-medium">04<span className="text-cyan-400 text-lg font-mono">+</span></div>
               <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Certifications</p>
               <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
-                Cisco, APIsec University &amp; Qualys PCI accredited.
-              </p>
-            </div>
-
-            <div className="glass-card p-5">
-              <div className="text-3xl font-serif text-cyan-300 font-medium">100%</div>
-              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider mt-1 mb-0">Defensive Craft</p>
-              <p className="text-xs text-zinc-300 mt-2 leading-relaxed">
-                Built for adversarial resilience and offline reliability in Africa.
+                Cisco, APIsec University &amp; Qualys PCI accredited credentials.
               </p>
             </div>
           </div>
@@ -318,14 +348,14 @@ export default function Page() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
               <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
-                <span>02 // FLAGSHIP WORK</span>
+                <span>02 // SELECTED WORK &amp; CLIENT BUILDS</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
                 Built to hold up under pressure.
               </h2>
             </div>
             <p className="text-sm text-zinc-400 max-w-md leading-relaxed">
-              Real software operating against real-world friction: payments, estate access control, AI safety, and system resilience.
+              Real software operating against real-world friction: physical estate access, escrow payments, high-traffic advocacy platforms, and executive portals.
             </p>
           </div>
 
@@ -336,20 +366,20 @@ export default function Page() {
                 className="glass-card p-6 sm:p-10 border border-white/5 hover:border-cyan-500/30 transition-all duration-300"
               >
                 <div className="grid lg:grid-cols-12 gap-8 items-start">
-                  <div className="lg:col-span-3">
+                  <div className="lg:col-span-4">
                     <div className="font-mono text-cyan-400 text-sm font-semibold tracking-wider mb-2">
-                      {project.number} // PROJECT
+                      {project.number} // PLATFORM
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                       {project.name}
                     </h3>
-                    <div className="text-xs text-zinc-400 font-mono mt-1 mb-4">{project.role}</div>
+                    <div className="text-xs text-zinc-400 font-mono mt-1 mb-3">{project.role}</div>
                     <div className="text-xs text-cyan-300/90 font-medium bg-cyan-950/40 border border-cyan-500/20 px-3 py-1.5 rounded-lg inline-block">
                       {project.tagline}
                     </div>
                   </div>
 
-                  <div className="lg:col-span-9 space-y-5">
+                  <div className="lg:col-span-8 space-y-5">
                     <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
                       {project.description}
                     </p>
@@ -394,7 +424,7 @@ export default function Page() {
             ))}
           </div>
 
-          {/* Smaller Builds / Lab */}
+          {/* Innovation Lab & Rapid Builds */}
           <div className="mt-12 glass-card p-6 sm:p-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
@@ -402,7 +432,7 @@ export default function Page() {
                 <h4 className="text-xl font-bold text-white mt-1">Smaller Builds &amp; Explorations</h4>
               </div>
               <p className="text-xs text-zinc-400 max-w-sm">
-                Rapid prototypes, security scripts, and internal utilities developed at Aquamy and in personal research.
+                Internal utilities, encrypted tools, and experimental prototypes engineered at Aquamy and in personal research.
               </p>
             </div>
 
@@ -422,17 +452,17 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Section 03: Philosophy & Personal Lab */}
+        {/* Section 03: Philosophy & Thesis Implementation */}
         <section id="mindset" className="section-shell py-24 border-t border-white/5">
           <div className="mb-12">
             <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest mb-3">
-              <span>03 // PERSONAL MINDSET &amp; THE LAB</span>
+              <span>03 // DEFENSE ARCHITECTURE &amp; RESEARCH</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-              How I think, defend, and build.
+              Prompt Injection Firewall: The Thesis
             </h2>
             <p className="text-sm text-zinc-400 max-w-2xl mt-3 leading-relaxed">
-              I believe the most dangerous code is the kind written assuming everything will go right. Here is my approach to engineering and an interactive sandbox to test adversarial prompt-injection defenses.
+              Large Language Models cannot reliably distinguish between data and instructions embedded in natural language. Below is the interactive demonstration of my undergraduate thesis at Miva Open University, evaluating prompts against 24 calibrated detection rules.
             </p>
           </div>
 
@@ -447,9 +477,9 @@ export default function Page() {
               <div className="h-10 w-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">Defensive by Design</h3>
+              <h3 className="text-lg font-bold text-white">Defense in Depth</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Security is not an afterthought or an auditor checklist. Whether designing API auth token flows, database rule schemas in Firestore, or prompt-injection firewalls, systems must contain failures gracefully by default.
+                Security is never a single bolt-on check. By combining an ingress prompt inspection middleware (Layer 1) with an egress response filtering module (Layer 2), applications prevent catastrophic system prompt disclosure.
               </p>
             </div>
 
@@ -457,9 +487,9 @@ export default function Page() {
               <div className="h-10 w-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">High-Agency AI Craft</h3>
+              <h3 className="text-lg font-bold text-white">Empirical Calibration</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                I direct multi-agent coding workflows, Antigravity IDE, and modern LLM pipelines to move with the speed of an entire engineering squad while maintaining strict code auditing and architecture control.
+                Theoretical rules must survive empirical sweep testing. Sweeping thresholds across 144 test prompts raised detection from 2.8% to 91.7% while keeping false positives at 0.0% with zero external API latency.
               </p>
             </div>
 
@@ -467,9 +497,9 @@ export default function Page() {
               <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                 <Globe className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white">African Reality-Tested</h3>
+              <h3 className="text-lg font-bold text-white">Tested in African Reality</h3>
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Building in Nigeria means taking network latency, offline edge cases, and trust hurdles seriously. Products like GateMate and PaidSafe survive because they were designed for real friction.
+                From intermittent estate gate networks for GateMate to cross-border escrow in PaidSafe, software must be built to function resiliently despite unexpected network drops and infrastructure realities.
               </p>
             </div>
           </div>
@@ -480,13 +510,13 @@ export default function Page() {
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4 space-y-4">
               <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase tracking-widest">
-                <span>04 // CREDENTIALS</span>
+                <span>04 // CREDENTIALS &amp; DEGREES</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Trust is verified, not assumed.
               </h2>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                A rigorous foundation in academic computer science and practical cybersecurity, backed by recognized industry certifications.
+                Dual background spanning academic Computer Science and practical B.Sc. (Hons) Cybersecurity, validated with recognized industry accreditations.
               </p>
 
               <div className="pt-4">
@@ -512,14 +542,14 @@ export default function Page() {
               <div className="glass-card p-6 sm:p-8 space-y-6">
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-1">
-                    <span>ACADEMIC FOUNDATION</span>
-                    <span>COMPLETED &amp; DEFENDED</span>
+                    <span>ACADEMIC DEGREES</span>
+                    <span>MIVA OPEN UNIVERSITY</span>
                   </div>
                   <h3 className="text-xl font-bold text-white">
-                    B.Sc. Cybersecurity · Miva Open University
+                    B.Sc. (Hons) in Cybersecurity &amp; Computer Science Degree
                   </h3>
                   <p className="text-xs sm:text-sm text-zinc-300 mt-2 leading-relaxed">
-                    Undergraduate thesis focused on constructing a live prompt-injection defensive firewall in Python and Flask, mitigating OWASP top LLM vulnerabilities. Completed and defended with distinction.
+                    Undergraduate thesis: <em>Design and Implementation of a Prompt Injection Firewall for Securing Large Language Model Applications</em> (Supervised by Dr. Martha Ozohu Musa, Department of Cybersecurity, School of Computing). Evaluated across 144 prompts, demonstrating 91.7% detection with 0% false positives.
                   </p>
                 </div>
 
@@ -730,7 +760,7 @@ export default function Page() {
                   Have a hard security or software challenge?
                 </h2>
                 <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
-                  Whether you need to build a high-performance web platform, harden your application against vulnerabilities, or partner with Aquamy Integrated Solutions Ltd in Abuja, my inbox is open.
+                  Whether you need to engineer a resilient web system, protect your application against vulnerabilities, or partner with Aquamy Integrated Solutions Ltd in Abuja, my inbox is open.
                 </p>
 
                 <div className="pt-2 flex flex-wrap gap-3">
@@ -812,7 +842,7 @@ export default function Page() {
           {/* Footer */}
           <footer className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
             <div>
-              © {new Date().getFullYear()} Saddiq Musa Adam (Diksad). All rights reserved.
+              © {new Date().getFullYear()} Saddiq Musa Adam (Diksad) · saddiqmusa.tech. All rights reserved.
             </div>
             <div className="flex items-center gap-2">
               <span>Engineered in Abuja, Nigeria</span>

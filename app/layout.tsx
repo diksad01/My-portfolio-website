@@ -3,14 +3,92 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Saddiq Musa Adam | Cybersecurity Practitioner and Full-Stack Developer in Abuja',
-  description: 'Saddiq Musa Adam is a cybersecurity practitioner and full-stack developer in Abuja, Nigeria, and Director at Aquamy Integrated Solutions Ltd. Explore GateMate, PaidSafe and security-first products.',
-  keywords: ['Saddiq Musa Adam', 'Diksad01', 'cybersecurity practitioner Abuja', 'full-stack developer Nigeria', 'Aquamy Integrated Solutions', 'GateMate', 'PaidSafe'],
-  authors: [{ name: 'Saddiq Musa Adam' }],
-  alternates: { canonical: '/' },
-  openGraph: { title: 'Saddiq Musa Adam | Cybersecurity Practitioner and Full-Stack Developer in Abuja', description: 'Cybersecurity, software and security-first product engineering from Abuja, Nigeria.', type: 'profile', url: '/', siteName: 'Saddiq Musa Adam', locale: 'en_NG' },
-  twitter: { card: 'summary_large_image', title: 'Saddiq Musa Adam | Cybersecurity × Software', description: 'Cybersecurity practitioner and full-stack developer based in Abuja, Nigeria.' },
-  robots: { index: true, follow: true },
+  metadataBase: new URL('https://saddiqmusa.tech'),
+  title: {
+    default: 'Saddiq Musa Adam | Cybersecurity Practitioner & Full-Stack Engineer',
+    template: '%s | Saddiq Musa Adam',
+  },
+  description:
+    'Official portfolio of Saddiq Musa Adam (Diksad) — Cybersecurity Practitioner, Computer Scientist, and Full-Stack Engineer based in Abuja, Nigeria. Director at Aquamy Integrated Solutions Ltd. Builder of GateMate, PaidSafe, and security-first web architectures.',
+  keywords: [
+    'Saddiq Musa Adam',
+    'Diksad',
+    'saddiqmusa.tech',
+    'Cybersecurity Practitioner Abuja',
+    'Full-Stack Developer Nigeria',
+    'Computer Science Degree',
+    'Miva Open University',
+    'Aquamy Integrated Solutions Ltd',
+    'GateMate',
+    'PaidSafe',
+    'Asiwaju Tsunami',
+    'Prince Paul Ikonne',
+    'Prompt Injection Firewall',
+    'Application Security',
+    'Penetration Testing',
+    'API Security',
+  ],
+  authors: [{ name: 'Saddiq Musa Adam', url: 'https://saddiqmusa.tech' }],
+  creator: 'Saddiq Musa Adam',
+  publisher: 'Aquamy Integrated Solutions Ltd',
+  alternates: {
+    canonical: 'https://saddiqmusa.tech',
+  },
+  openGraph: {
+    title: 'Saddiq Musa Adam | Cybersecurity Practitioner & Full-Stack Engineer',
+    description:
+      'Official portfolio of Saddiq Musa Adam — Cybersecurity Practitioner and Full-Stack Engineer based in Abuja, Nigeria. Building resilient web systems and AI defenses.',
+    type: 'profile',
+    url: 'https://saddiqmusa.tech',
+    siteName: 'Saddiq Musa Adam',
+    locale: 'en_NG',
+    images: [
+      {
+        url: '/profile-saddiq.jpg',
+        width: 800,
+        height: 1000,
+        alt: 'Saddiq Musa Adam - Cybersecurity Practitioner and Full-Stack Engineer',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Saddiq Musa Adam | Cybersecurity Practitioner & Full-Stack Engineer',
+    description:
+      'Cybersecurity practitioner and full-stack software engineer based in Abuja, Nigeria. Director at Aquamy Integrated Solutions Ltd.',
+    images: ['/profile-saddiq.jpg'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 }
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#080b10', width: 'device-width', initialScale: 1 }
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en"><body>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html> }
+
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#05070d',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <body className="antialiased selection:bg-cyan-500/30 selection:text-white">
+        {children}
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
+}
