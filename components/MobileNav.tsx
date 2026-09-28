@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X, ArrowUpRight, Shield, Terminal, Award, Cpu, Mail, Phone } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { Menu, X, ArrowUpRight, Shield, Award, Cpu, Mail, Phone, Home } from 'lucide-react'
 
 function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -17,6 +19,7 @@ function GithubIcon({ className = 'w-4 h-4' }: { className?: string }) {
 
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
 
   // Prevent background scroll when menu is open
   useEffect(() => {
@@ -30,17 +33,18 @@ export function MobileNav() {
     }
   }, [isOpen])
 
-  const navItems = [
-    { label: 'Selected Work', href: '#work', icon: Cpu },
-    { label: 'Thesis Firewall', href: '#mindset', icon: Shield },
-    { label: 'Credentials', href: '#credentials', icon: Award },
-    { label: 'Capabilities', href: '#capabilities', icon: Terminal },
-    { label: 'Contact', href: '#contact', icon: Mail },
-  ]
-
-  const handleLinkClick = () => {
+  // Close menu on route change
+  useEffect(() => {
     setIsOpen(false)
-  }
+  }, [pathname])
+
+  const navItems = [
+    { label: 'Overview', href: '/', icon: Home },
+    { label: 'Selected Work', href: '/work', icon: Cpu },
+    { label: 'AI Security Lab', href: '/firewall', icon: Shield },
+    { label: 'About & Credentials', href: '/about', icon: Award },
+    { label: 'Contact', href: '/contact', icon: Mail },
+  ]
 
   return (
     <div className="lg:hidden">
@@ -65,19 +69,24 @@ export function MobileNav() {
             <nav className="grid gap-2">
               {navItems.map((item) => {
                 const Icon = item.icon
+                const isActive = pathname === item.href
                 return (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
-                    onClick={handleLinkClick}
-                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-3.5 text-sm font-medium text-zinc-200 hover:border-cyan-400/40 hover:bg-cyan-950/20 hover:text-cyan-300 transition-all"
+                    onClick={() => setIsOpen(false)}
+                    className={`flex items-center justify-between rounded-xl border p-3.5 text-sm font-medium transition-all ${
+                      isActive
+                        ? 'border-cyan-400/60 bg-cyan-950/40 text-cyan-200'
+                        : 'border-white/5 bg-white/[0.02] text-zinc-200 hover:border-cyan-400/40 hover:bg-cyan-950/20 hover:text-cyan-300'
+                    }`}
                   >
                     <div className="flex items-center gap-3">
                       <Icon className="h-4 w-4 text-cyan-400" />
                       <span>{item.label}</span>
                     </div>
                     <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500" />
-                  </a>
+                  </Link>
                 )
               })}
             </nav>
@@ -87,7 +96,6 @@ export function MobileNav() {
           <div className="pt-6 mt-6 border-t border-white/10 space-y-3 font-mono text-xs">
             <a
               href="mailto:musaadamsaddiq@gmail.com"
-              onClick={handleLinkClick}
               className="flex items-center justify-center gap-2 w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 p-3 font-semibold text-black shadow-lg shadow-cyan-500/20"
             >
               <Mail className="h-4 w-4" />
@@ -117,7 +125,7 @@ export function MobileNav() {
             </div>
 
             <div className="text-center text-[10px] text-zinc-500 pt-2">
-              Saddiq Musa Adam · Abuja, Nigeria
+              Saddiq Musa Adam · Director, Aquamy Integrated Solutions
             </div>
           </div>
         </div>
