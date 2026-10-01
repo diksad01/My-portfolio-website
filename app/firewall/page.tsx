@@ -7,8 +7,6 @@ import {
   Globe,
   ArrowUpRight,
   BookOpen,
-  CheckCircle2,
-  Lock,
 } from 'lucide-react'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
@@ -16,9 +14,9 @@ import { CustomCursor } from '@/components/CustomCursor'
 import { SecurityConsole } from '@/components/SecurityConsole'
 
 export const metadata: Metadata = {
-  title: 'Prompt Injection Firewall Lab | Saddiq Musa Adam',
+  title: 'AI Security Lab — Prompt Injection Firewall Demo | Saddiq Musa Adam',
   description:
-    'Interactive demonstration of Saddiq Musa Adam’s B.Sc. Cybersecurity Thesis at Miva Open University: A rule-based prompt injection firewall securing Large Language Model applications.',
+    'Interactive demonstration of a rule-based prompt injection firewall for LLMs. 91.7% detection rate, 0.0% false positives, zero external latency. From Saddiq Musa Adam\u0027s B.Sc. Cybersecurity Thesis at Miva Open University.',
 }
 
 export default function FirewallPage() {
@@ -28,48 +26,48 @@ export default function FirewallPage() {
       <Navbar />
 
       <main className="min-h-screen pt-24 sm:pt-32 pb-20">
-        {/* Page Hero Header */}
-        <section className="section-shell mb-10 sm:mb-14">
+        {/* ── Page Hero ── */}
+        <section className="section-shell mb-8 sm:mb-12">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-400/30 bg-cyan-950/40 text-cyan-300 text-xs font-mono tracking-wider uppercase">
               <Shield className="w-3.5 h-3.5 text-cyan-400" />
-              <span>B.Sc. Cybersecurity Thesis Demonstration</span>
+              <span>B.Sc. Cybersecurity Thesis</span>
               <span className="text-cyan-600">•</span>
               <span>Miva Open University</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight">
-              Prompt Injection{' '}
-              <span className="font-serif italic font-normal text-cyan-gradient">Firewall Lab</span>.
+              AI Security{' '}
+              <span className="font-serif italic font-normal text-cyan-gradient">Lab</span>.
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
-              Large Language Models cannot inherently distinguish between developer instructions and untrusted user input. This interactive laboratory implements the dual-layer firewall developed for my undergraduate thesis, evaluating inputs against 24 calibrated detection patterns with sub-millisecond latency.
+              Try to break it. Type any prompt below — the firewall analyses it in real time against 24 calibrated detection patterns, scoring multiple signals to classify it as <strong className="text-white">BLOCKED</strong> or <strong className="text-white">ALLOWED</strong> with zero external API calls and sub-millisecond latency.
             </p>
           </div>
         </section>
 
-        {/* Friendly Explainer Callout */}
-        <section className="section-shell mb-8 sm:mb-12">
-          <div className="glass-card p-5 sm:p-6 border-l-4 border-cyan-400 bg-cyan-950/20">
+        {/* ── How It Works callout ── */}
+        <section className="section-shell mb-6 sm:mb-8">
+          <div className="glass-card p-4 sm:p-5 border-l-4 border-cyan-400 bg-cyan-950/20">
             <div className="flex items-start gap-3">
               <BookOpen className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
               <div className="space-y-1 text-xs sm:text-sm text-zinc-300">
-                <div className="font-semibold text-white">How This Demonstration Works</div>
-                <p className="leading-relaxed text-zinc-400">
-                  Use the preset buttons or type your own prompts below. The system runs an instant multi-category inspection checking for instruction overrides, data extraction attempts, and delimiter manipulation. It scores the risk and simulates how an enterprise AI assistant safely responds without leaking system secrets.
+                <div className="font-semibold text-white">How This Works</div>
+                <p className="leading-relaxed text-zinc-400 m-0">
+                  Click a preset attack or type your own prompt. The engine runs multi-category inspection for instruction overrides, data extraction attempts, role-play jailbreaks, delimiter manipulation, encoding obfuscation, and context manipulation — then scores the aggregate risk. No real LLM is called; the firewall itself is the product.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* The Interactive Security Console */}
+        {/* ── The Interactive Console ── */}
         <section className="section-shell mb-16 sm:mb-24">
           <SecurityConsole />
         </section>
 
-        {/* Three Core Thesis Pillars */}
+        {/* ── Three Thesis Pillars ── */}
         <section className="section-shell mb-16 sm:mb-24">
           <div className="mb-8 sm:mb-12">
             <span className="font-mono text-cyan-400 text-xs uppercase tracking-widest">
@@ -113,7 +111,7 @@ export default function FirewallPage() {
           </div>
         </section>
 
-        {/* Academic Citation & Institutional Context */}
+        {/* ── Academic Citation & Thesis Credit ── */}
         <section className="section-shell">
           <div className="glass-card p-6 sm:p-10 border border-white/5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
@@ -130,7 +128,7 @@ export default function FirewallPage() {
                   Design and Implementation of a Prompt Injection Firewall for Securing Large Language Model Applications
                 </div>
                 <div className="text-zinc-400">
-                  Author: Saddiq Musa Adam (Reg: 2024/A/CYB/0154)
+                  Author: Saddiq Musa Adam
                 </div>
               </div>
 
@@ -151,6 +149,11 @@ export default function FirewallPage() {
               <Link href="/work" className="btn-secondary text-xs py-2.5 px-5">
                 <span>View Production Systems</span>
               </Link>
+            </div>
+
+            {/* Thesis credit line */}
+            <div className="pt-3 border-t border-white/5 text-[11px] font-mono text-zinc-600 text-center">
+              Built from my undergraduate thesis in Cybersecurity, Miva Open University.
             </div>
           </div>
         </section>

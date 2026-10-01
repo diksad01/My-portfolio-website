@@ -95,12 +95,14 @@ button, a, summary {
 .text-gradient {
   background: linear-gradient(135deg, #ffffff 20%, #e2e8f0 60%, #93c5fd 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-cyan-gradient {
   background: linear-gradient(135deg, #00f2fe 0%, #38bdf8 50%, #007cf0 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -142,7 +144,7 @@ button, a, summary {
   border-radius: 50%;
   background: linear-gradient(135deg, #00f2fe, #007cf0);
   box-shadow: 0 0 10px #00f2fe;
-  shrink: 0;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -328,4 +330,43 @@ button, a, summary {
   .brand-mark {
     font-size: 13px;
   }
+}
+
+/* ── Security Console / Terminal Utilities ── */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 242, 254, 0.15) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 254, 0.2);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.35);
+}
+
+/* Animate-in utilities for verdict panel */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeSlideUp 0.3s ease-out both;
 }
