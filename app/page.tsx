@@ -40,6 +40,16 @@ const flagshipPreviews = [
   },
   {
     number: '02',
+    name: 'Senator Barau I. Jibrin',
+    category: 'Legislative Portal & Grassroots Mobilization',
+    tagline: 'Official digital presence, bilingual impact mapping, and constituent supporter registry for Nigeria\'s Deputy Senate President.',
+    outcome: 'Bilingual constituent platform with interactive Kano North project mapping and digital supporter pass generation.',
+    stack: ['Bilingual i18n (EN/HA)', 'Constituency Mapping', 'Canvas Pass Engine', 'Cloud Integration'],
+    href: '/work',
+    externalLink: 'https://senatorbarau.com.ng/',
+  },
+  {
+    number: '03',
     name: 'PaidSafe',
     category: 'Fintech & Escrow Security',
     tagline: 'Peer-to-peer milestone escrow payments safeguarding transactions against digital marketplace fraud.',
@@ -48,7 +58,7 @@ const flagshipPreviews = [
     href: '/work',
   },
   {
-    number: '03',
+    number: '04',
     name: 'Asiwaju Tsunami',
     category: 'High-Concurrency Public Platform',
     tagline: 'Civic mobilization, digital advocacy, and news distribution platform built for high-traffic spikes.',
@@ -58,7 +68,7 @@ const flagshipPreviews = [
     externalLink: 'https://asiwajutsunami.com',
   },
   {
-    number: '04',
+    number: '05',
     name: 'Prince Paul Ikonne',
     category: 'Executive Web Portal',
     tagline: 'Official leadership, public policy, and institutional communications portal for Prince Paul Ikonne.',
@@ -296,10 +306,12 @@ export default function HomePage() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6">
-            {flagshipPreviews.map((p) => (
+            {flagshipPreviews.map((p, idx) => (
               <div
                 key={p.name}
-                className="glass-card p-6 sm:p-8 space-y-4 hover:border-cyan-500/30 transition-all flex flex-col justify-between"
+                className={`glass-card p-6 sm:p-8 space-y-4 hover:border-cyan-500/30 transition-all flex flex-col justify-between ${
+                  idx === 4 ? 'sm:col-span-2' : ''
+                }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -328,13 +340,26 @@ export default function HomePage() {
                       </span>
                     ))}
                   </div>
-                  <Link
-                    href="/work"
-                    className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 font-mono text-xs"
-                  >
-                    <span>Read Details</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    {p.externalLink && (
+                      <a
+                        href={p.externalLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-zinc-400 hover:text-cyan-300 font-mono text-xs transition-colors"
+                      >
+                        <span>Visit</span>
+                        <ArrowUpRight className="w-3 h-3" />
+                      </a>
+                    )}
+                    <Link
+                      href="/work"
+                      className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 font-mono text-xs"
+                    >
+                      <span>Read Details</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

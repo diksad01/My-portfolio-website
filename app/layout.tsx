@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | Saddiq Musa Adam',
   },
   description:
-    'Official portfolio of Saddiq Musa Adam (Diksad) — Cybersecurity Practitioner, Computer Scientist, and Full-Stack Engineer based in Abuja, Nigeria. Director at Aquamy Integrated Solutions Ltd. Builder of GateMate, PaidSafe, and security-first web architectures.',
+    'Official portfolio of Saddiq Musa Adam (Diksad) — Cybersecurity Practitioner, Computer Scientist, and Full-Stack Engineer based in Abuja, Nigeria. Director at Aquamy Integrated Solutions Ltd. Builder of GateMate, Senator Barau I. Jibrin portal, PaidSafe, and security-first web architectures.',
   keywords: [
     'Saddiq Musa Adam',
     'Diksad',
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     'Miva Open University',
     'Aquamy Integrated Solutions Ltd',
     'GateMate',
+    'Senator Barau I. Jibrin',
+    'senatorbarau.com.ng',
     'PaidSafe',
     'Asiwaju Tsunami',
     'Prince Paul Ikonne',

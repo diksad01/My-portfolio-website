@@ -18,7 +18,7 @@ import { CustomCursor } from '@/components/CustomCursor'
 export const metadata: Metadata = {
   title: 'Selected Work & Case Studies | Saddiq Musa Adam',
   description:
-    'Case studies and technical builds engineered by Saddiq Musa Adam: GateMate physical estate access, PaidSafe escrow payments, Asiwaju Tsunami, and Prince Paul Ikonne.',
+    'Case studies and technical builds engineered by Saddiq Musa Adam: GateMate physical estate access, Senator Barau I. Jibrin official portal, PaidSafe escrow payments, Asiwaju Tsunami, and Prince Paul Ikonne.',
 }
 
 const projects = [
@@ -46,6 +46,29 @@ const projects = [
   },
   {
     number: '02',
+    name: 'Senator Barau I. Jibrin',
+    category: 'Official Legislative Portal & Mobilization Platform',
+    tagline: 'Official digital presence, bilingual impact mapping, and constituent supporter registry for Nigeria\'s Deputy Senate President.',
+    role: 'Lead Web Architect & Full-Stack Engineer',
+    period: 'Production System · Live Deployment',
+    overview:
+      'Engineered the comprehensive official digital portal for Senator Barau I. Jibrin, PhD, CFR — Deputy President of the Nigerian Senate and Senator representing Kano North. The platform chronicles legislative milestones, maps grassroots constituency interventions across 13 Local Government Areas in Kano North, and powers citizen engagement through dual-language support (English and Hausa) and an automated supporter mobilization engine.',
+    architecture:
+      'Architected for high throughput with client-side dual-language internationalization (English & Hausa i18n), interactive GeoJSON/CSV-backed constituency impact telemetry, an in-browser digital membership flyer canvas engine ("Katin Masoya"), and serverless cloud integration for constituent registry data capture and verification.',
+    challenges: [
+      'Building seamless English and Hausa bilingual localization with persistent language state and zero layout shifting.',
+      'Designing an interactive Kano North Senatorial District electoral & constituency impact map with granular LGA-level infrastructure project data.',
+      'Engineering an in-browser graphics canvas renderer for instant generation and download of personalized supporter membership cards ("Katin Masoya") under high mobile traffic.',
+      'Hardening constituent registration forms with honeypot fields, rate limiting, and automated cloud sync to withstand sudden viral mobilization spikes.',
+    ],
+    impact: 'Empowered constituents across Kano North and nationwide with direct access to legislative records, constituency project mapping, and digital advocacy cards with sub-second page performance.',
+    stack: ['HTML5 / CSS3', 'JavaScript (ES6+)', 'Bilingual i18n Engine (EN / HA)', 'Interactive Electoral Mapping', 'HTML5 Canvas Flyer Generator', 'Cloud Integration & APIs', 'SEO Architecture'],
+    links: [
+      { label: 'Visit Official Senate Portal', href: 'https://senatorbarau.com.ng/', primary: true },
+    ],
+  },
+  {
+    number: '03',
     name: 'PaidSafe',
     category: 'Fintech & Escrow Security',
     tagline: 'Peer-to-peer milestone escrow payments safeguarding transactions against digital marketplace fraud.',
@@ -65,7 +88,7 @@ const projects = [
     links: [],
   },
   {
-    number: '03',
+    number: '04',
     name: 'Asiwaju Tsunami',
     category: 'High-Concurrency Public Platform',
     tagline: 'Civic mobilization, digital advocacy, and news distribution platform built for high-traffic spikes.',
@@ -87,7 +110,7 @@ const projects = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     name: 'Prince Paul Ikonne',
     category: 'Executive Web Portal & Media Archive',
     tagline: 'Official leadership, public policy, and institutional communications portal for Prince Paul Ikonne.',
@@ -156,7 +179,7 @@ export default function WorkPage() {
               <span className="font-serif italic font-normal text-cyan-gradient">real friction</span>.
             </h1>
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
-              From physical gate hardware in Abuja estates to financial escrow vaults and high-concurrency advocacy networks, each system is engineered with security, performance, and real-world reliability as first-class constraints.
+              From physical gate hardware in Abuja estates to official legislative portals, financial escrow vaults, and high-concurrency advocacy networks, each system is engineered with security, performance, and real-world reliability as first-class constraints.
             </p>
           </div>
         </section>
