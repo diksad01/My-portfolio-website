@@ -50,15 +50,36 @@ const flagshipPreviews = [
   },
   {
     number: '03',
+    name: 'Enyimba FM 94.3',
+    category: 'Live Broadcast & Audio Streaming Network',
+    tagline: 'Official digital broadcast network and 3-in-1 live audio streaming engine for Aba\'s premier radio station.',
+    outcome: 'Delivering 24/7 uninterrupted live radio streaming with multi-station dial switching across Abia State and diaspora.',
+    stack: ['Next.js', 'TypeScript', 'Audio Streaming API', 'Multi-Station Engine'],
+    href: '/work',
+    externalLink: 'https://enyimbafm.com/',
+  },
+  {
+    number: '04',
+    name: 'AbiaVotes',
+    category: 'Civic Tech & Real-Time Polling Telemetry',
+    tagline: 'Independent civic polling and public opinion telemetry platform for Abia State senatorial and legislative contests.',
+    outcome: 'Cryptographically hashed one-person-one-vote architecture tracking candidate standings across 17 LGAs with zero PII retention.',
+    stack: ['Next.js', 'TypeScript', 'Cryptographic Hashing', 'Real-Time Telemetry'],
+    href: '/work',
+    externalLink: 'https://abiavotes.com',
+  },
+  {
+    number: '05',
     name: 'PaidSafe',
     category: 'Fintech & Escrow Security',
     tagline: 'Peer-to-peer milestone escrow payments safeguarding transactions against digital marketplace fraud.',
     outcome: 'Two-phase commit transaction settlement protecting buyers and sellers from fraud.',
     stack: ['Next.js', 'TypeScript', 'Node.js', 'HMAC Webhook Vault'],
     href: '/work',
+    externalLink: undefined,
   },
   {
-    number: '04',
+    number: '06',
     name: 'Asiwaju Tsunami',
     category: 'High-Concurrency Public Platform',
     tagline: 'Civic mobilization, digital advocacy, and news distribution platform built for high-traffic spikes.',
@@ -68,7 +89,7 @@ const flagshipPreviews = [
     externalLink: 'https://asiwajutsunami.com',
   },
   {
-    number: '05',
+    number: '07',
     name: 'Prince Paul Ikonne',
     category: 'Executive Web Portal',
     tagline: 'Official leadership, public policy, and institutional communications portal for Prince Paul Ikonne.',
@@ -306,12 +327,10 @@ export default function HomePage() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-6">
-            {flagshipPreviews.map((p, idx) => (
+            {flagshipPreviews.map((p) => (
               <div
                 key={p.name}
-                className={`glass-card p-6 sm:p-8 space-y-4 hover:border-cyan-500/30 transition-all flex flex-col justify-between ${
-                  idx === 4 ? 'sm:col-span-2' : ''
-                }`}
+                className="glass-card p-6 sm:p-8 space-y-4 hover:border-cyan-500/30 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">

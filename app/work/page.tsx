@@ -18,7 +18,7 @@ import { CustomCursor } from '@/components/CustomCursor'
 export const metadata: Metadata = {
   title: 'Selected Work & Case Studies | Saddiq Musa Adam',
   description:
-    'Case studies and technical builds engineered by Saddiq Musa Adam: GateMate physical estate access, Senator Barau I. Jibrin official portal, PaidSafe escrow payments, Asiwaju Tsunami, and Prince Paul Ikonne.',
+    'Case studies and technical builds engineered by Saddiq Musa Adam: GateMate physical estate access, Senator Barau I. Jibrin official portal, Enyimba FM 94.3 multi-station broadcast platform, AbiaVotes civic polling engine, PaidSafe escrow payments, Asiwaju Tsunami, and Prince Paul Ikonne.',
 }
 
 const projects = [
@@ -69,6 +69,52 @@ const projects = [
   },
   {
     number: '03',
+    name: 'Enyimba FM 94.3 Aba',
+    category: 'Broadcast Media & Live Audio Streaming Network',
+    tagline: 'High-availability digital broadcast network and 3-in-1 multi-station live radio streaming platform for Southeast Nigeria.',
+    role: 'Lead Web Architect & Full-Stack Engineer',
+    period: 'Production System · Live Broadcast Deployment',
+    overview:
+      'Engineered the official digital broadcasting network and multimedia hub for Enyimba FM 94.3 ("The Voice and Rhythm of the Elephant City") in Aba, Abia State. The platform delivers continuous 24/7 low-latency live radio streaming to hundreds of thousands of listeners across Nigeria and the global diaspora, backed by dynamic station themes, high-traffic newsroom publishing, and interactive studio hotlines.',
+    architecture:
+      'Architected on Next.js with a persistent HTML5 audio streaming controller supporting a 3-in-1 multi-station broadcast dial (Enyimba FM 94.3, Rose FM 101.9, and Legend FM Aba 98.3). Features dynamic station theme switching, dual-bitrate streaming (HD 128kbps / Data-Saver 64kbps) for mobile listeners on constrained bandwidth, real-time "On Air" program telemetry, and instant WhatsApp studio hotline integrations.',
+    challenges: [
+      'Architecting an uninterrupted persistent audio player that continues streaming across page route transitions without audio clipping or stream buffer reset.',
+      'Implementing seamless 3-in-1 multi-station dial switching with isolated theme wrappers (Enyimba FM, Rose FM, Legend FM) and live program schedule lookups.',
+      'Optimizing stream buffering and low-bandwidth fallback (HD vs Data Saver) for listeners on variable 3G/4G cellular networks across Nigeria.',
+      'Hardening the media newsroom and advertising portals with automated SEO metadata, WebP image compression, and sub-second First Contentful Paint.',
+    ],
+    impact: 'Powers 24/7 uninterrupted live radio streaming across Abia State and worldwide diaspora listeners, handling viral news spikes and thousands of simultaneous streaming sessions.',
+    stack: ['Next.js', 'React', 'TypeScript', 'TailwindCSS', 'HTML5 Audio Streaming API', 'Multi-Station Engine', 'Live Telemetry', 'SEO Architecture'],
+    links: [
+      { label: 'Visit Official Enyimba FM Broadcast', href: 'https://enyimbafm.com/', primary: true },
+    ],
+  },
+  {
+    number: '04',
+    name: 'AbiaVotes',
+    category: 'Civic Tech & Real-Time Polling Telemetry',
+    tagline: 'Independent civic polling and real-time public opinion telemetry platform for Abia State senatorial and legislative contests.',
+    role: 'Lead Web Architect & Systems Engineer',
+    period: 'Production System · Live Deployment',
+    overview:
+      'Engineered an independent, non-partisan civic polling and public opinion telemetry platform for Abia State, Nigeria (abiavotes.com). The platform provides citizens with an open, tamper-resistant digital space to track candidate standings and express civic sentiment across 3 Senatorial Districts and 8 Federal Constituencies spanning all 17 Local Government Areas.',
+    architecture:
+      'Architected for high-concurrency traffic during election cycles with anti-manipulation voter integrity. Features anonymous client cryptographic device fingerprinting and hashing to enforce a strict one-person-one-vote rule per contest without collecting personally identifiable information (zero PII storage). Utilizes edge caching, live vote tally aggregation, and sub-second telemetry visualization.',
+    challenges: [
+      'Enforcing strict one-person-one-vote validation per contest using client cryptographic device hashing and IP velocity checks with zero PII retention.',
+      'Architecting real-time vote aggregation across 17 LGAs with sub-second database read latency under sudden viral mobilization surges.',
+      'Designing a mobile-first, low-bandwidth UI ensuring rapid access for citizens on variable 2G/3G mobile networks across Abia State.',
+      'Hardening the platform against automated bot voting and DDoS attacks with edge-level rate limiting and header inspection.',
+    ],
+    impact: 'Delivers transparent, real-time civic polling and candidate sentiment telemetry across Abia State with zero downtime and strict anti-tampering voter integrity.',
+    stack: ['Next.js', 'React', 'TypeScript', 'TailwindCSS', 'Cryptographic Device Hashing', 'Real-Time Aggregation', 'Edge Runtime', 'Zero-PII Architecture'],
+    links: [
+      { label: 'Visit Official AbiaVotes Platform', href: 'https://abiavotes.com', primary: true },
+    ],
+  },
+  {
+    number: '05',
     name: 'PaidSafe',
     category: 'Fintech & Escrow Security',
     tagline: 'Peer-to-peer milestone escrow payments safeguarding transactions against digital marketplace fraud.',
@@ -88,7 +134,7 @@ const projects = [
     links: [],
   },
   {
-    number: '04',
+    number: '06',
     name: 'Asiwaju Tsunami',
     category: 'High-Concurrency Public Platform',
     tagline: 'Civic mobilization, digital advocacy, and news distribution platform built for high-traffic spikes.',
@@ -110,7 +156,7 @@ const projects = [
     ],
   },
   {
-    number: '05',
+    number: '07',
     name: 'Prince Paul Ikonne',
     category: 'Executive Web Portal & Media Archive',
     tagline: 'Official leadership, public policy, and institutional communications portal for Prince Paul Ikonne.',
