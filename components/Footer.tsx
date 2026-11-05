@@ -30,8 +30,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 pb-12 border-b border-white/5">
           {/* Identity Column */}
           <div className="md:col-span-5 space-y-3">
-            <Link href="/" className="inline-flex items-center gap-2 text-white font-semibold text-base">
-              <span className="brand-dot" />
+            <Link href="/" className="inline-flex items-center gap-2.5 text-white font-semibold text-base group">
+              <div className="w-7 h-7 rounded-lg overflow-hidden border border-cyan-500/30 bg-black/60 shadow-[0_0_10px_rgba(0,242,254,0.2)] shrink-0">
+                <img
+                  src="/logo-sma.jpg"
+                  alt="SMA Emblem"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                />
+              </div>
               <span>Saddiq Musa Adam</span>
               <span className="text-cyan-400 font-mono text-[10px] px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/20">
                 SMA

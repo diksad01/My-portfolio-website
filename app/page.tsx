@@ -251,10 +251,21 @@ export default function HomePage() {
 
           {/* Quick Credential Highlights Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16">
-            <div className="glass-card p-4 sm:p-5">
-              <div className="text-2xl sm:text-3xl font-serif text-white font-medium">Director</div>
-              <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider mt-1">Aquamy Solutions</p>
-              <p className="text-xs text-zinc-400 mt-1">Technology strategy &amp; enterprise client delivery.</p>
+            <div className="glass-card p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="text-2xl sm:text-3xl font-serif text-white font-medium">Director</div>
+                  <div className="w-8 h-8 rounded-lg border border-cyan-500/20 bg-black/60 p-0.5 overflow-hidden shrink-0 shadow-[0_0_10px_rgba(0,242,254,0.15)]">
+                    <img
+                      src="/logo-aquamy-dark.jpg"
+                      alt="Aquamy Integrated Solutions"
+                      className="w-full h-full object-contain rounded"
+                    />
+                  </div>
+                </div>
+                <p className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Aquamy Solutions</p>
+                <p className="text-xs text-zinc-400 mt-1">Technology strategy &amp; enterprise client delivery.</p>
+              </div>
             </div>
 
             <div className="glass-card p-4 sm:p-5">

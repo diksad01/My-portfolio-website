@@ -122,13 +122,18 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-4">
               <div className="glass-card p-6 sm:p-8 space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                    <Briefcase className="w-6 h-6" />
+                <div className="flex items-center gap-3.5">
+                  <div className="h-14 w-14 rounded-xl border border-cyan-500/30 bg-black/60 p-1 flex items-center justify-center shrink-0 shadow-[0_0_15px_-3px_rgba(0,242,254,0.25)]">
+                    <img
+                      src="/logo-aquamy-dark.jpg"
+                      alt="Aquamy Integrated Solutions"
+                      className="w-full h-full object-contain rounded-lg"
+                    />
                   </div>
                   <div>
-                    <h2 className="text-lg font-bold text-white">Current Executive Role</h2>
-                    <p className="text-xs text-cyan-400 font-mono">Aquamy Integrated Solutions Ltd</p>
+                    <div className="text-[10px] font-mono text-cyan-400 uppercase tracking-wider">Current Executive Role</div>
+                    <h2 className="text-base sm:text-lg font-bold text-white">Director</h2>
+                    <p className="text-xs text-cyan-300 font-mono">Aquamy Integrated Solutions Ltd</p>
                   </div>
                 </div>
                 <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">

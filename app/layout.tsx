@@ -75,6 +75,15 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  icons: {
+    icon: [
+      { url: '/logo-sma.jpg' },
+    ],
+    apple: [
+      { url: '/logo-sma.jpg' },
+    ],
+    shortcut: '/logo-sma.jpg',
+  },
 }
 
 export const viewport: Viewport = {

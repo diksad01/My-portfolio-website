@@ -20,7 +20,13 @@ export function Navbar() {
       <div className="header-container">
         {/* Brand Mark */}
         <Link href="/" className="brand-mark group" aria-label="Saddiq Musa Adam Home">
-          <span className="brand-dot group-hover:scale-125 transition-transform" />
+          <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-cyan-500/30 bg-black/60 shadow-[0_0_12px_rgba(0,242,254,0.25)] group-hover:border-cyan-400 group-hover:shadow-[0_0_18px_rgba(0,242,254,0.45)] transition-all shrink-0">
+            <img
+              src="/logo-sma.jpg"
+              alt="Saddiq Musa Adam Emblem"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+            />
+          </div>
           <span className="tracking-tight text-white font-semibold flex items-center">
             SADDIQ
             <span className="text-cyan-400 font-mono text-[11px] ml-1.5 px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/20">
